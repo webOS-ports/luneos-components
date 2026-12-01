@@ -35,7 +35,7 @@
 ****************************************************************************/
 
 import QtQuick 2.12
-import QtQuick.Templates 2.4 as T
+import QtQuick.Templates as T
 
 T.BusyIndicator {
     id: control
@@ -53,6 +53,14 @@ T.BusyIndicator {
     //! keeps turning regardless (Camera measured 857 frames during a 3s
     //! block). It turns smoothly at the GIF's own speed, one turn in 800ms,
     //! rather than in steps.
+    //!
+    //! The ring is drawn square with its centre on the picture's: the legacy
+    //! frame was 54x55 with the ring 3px off its middle, so turning it made
+    //! the ring wobble. On a dark background (palette.window, as a ToolBar
+    //! sets it for its children, or set on the indicator) the ring is white,
+    //! spinner-dark.png: the dark one cannot be seen there. An indicator given
+    //! a size has its ring fit inside its padding, as Qt's own styles do;
+    //! left at its implicit size the ring is drawn at its own 60px.
     contentItem: Item {
         implicitWidth: ring.implicitWidth
         implicitHeight: ring.implicitHeight
@@ -64,7 +72,13 @@ T.BusyIndicator {
         Image {
             id: ring
             anchors.centerIn: parent
-            source: "images/spinner-light.png"
+            width: Math.min(parent.width, parent.height)
+            height: width
+            fillMode: Image.PreserveAspectFit
+            smooth: true
+            mipmap: true
+            source: control.palette.window.hslLightness < 0.5 ? "images/spinner-dark.png"
+                                                              : "images/spinner-light.png"
 
             RotationAnimator on rotation {
                 running: control.running && control.visible
