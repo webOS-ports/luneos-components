@@ -17,6 +17,7 @@
 import QtQuick 2.12
 
 import LunaNext.Common 0.1
+import LuneOS.Components 1.0
 
 /*
  * One entry for the notification list that shows how far a background job -
@@ -43,9 +44,9 @@ import LunaNext.Common 0.1
  *     "launchParams": { "download": "status" },   // optional; params for that launch
  *     "error":    "..." }                         // optional, carried on failed
  *
- * SAM starts QML apps with QML_XHR_ALLOW_FILE_READ, so the file - and /proc,
- * to tell a job that is still going from one whose process was killed before
- * it could write its end - is read with XMLHttpRequest.
+ * SAM starts QML apps with QML_XHR_ALLOW_FILE_READ, so the file is read with
+ * XMLHttpRequest. ProcessInfo tells a job that is still going from one whose
+ * process was killed before it could write its end.
  */
 Item {
     id: dashboard
@@ -77,6 +78,8 @@ Item {
 
     // Polls in a row that found no state file, or no process behind it.
     property int _misses: 0
+    // Set once finished() has been raised, so it is raised only once.
+    property bool _done: false
     readonly property string _stateUrl: stateFile === "" ? ""
             : (stateFile.indexOf("://") >= 0 ? stateFile : "file://" + stateFile)
 
@@ -88,21 +91,14 @@ Item {
 
     function _finish() {
         pollTimer.stop();
+        if (_done)
+            return;
+        _done = true;
         dashboard.finished();
     }
 
-    function _alive(pid, cb) {
-        var xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE)
-                cb(xhr.responseText.length > 0);
-        };
-        xhr.open("GET", "file:///proc/" + pid + "/cmdline");
-        xhr.send();
-    }
-
     function poll() {
-        if (_stateUrl === "")
+        if (_stateUrl === "" || _done)
             return;
         var xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function() {
@@ -137,12 +133,9 @@ Item {
                     : dashboard.defaultIcon;
             dashboard.launchId = s.launchId || "";
             dashboard.launchParams = s.launchParams || ({});
-            if (s.pid) {
-                dashboard._alive(s.pid, function(running) {
-                    dashboard._misses = running ? 0 : dashboard._misses + 1;
-                    if (dashboard._misses > 3)
-                        dashboard._finish();
-                });
+            if (s.pid && !ProcessInfo.isRunning(s.pid)) {
+                if (++dashboard._misses > 3)
+                    dashboard._finish();
             } else {
                 dashboard._misses = 0;
             }
