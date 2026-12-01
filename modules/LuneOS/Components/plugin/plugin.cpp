@@ -21,6 +21,7 @@
 
 #include "artworkcache.h"
 #include "plugin.h"
+#include "processinfo.h"
 #include "qrcodeitem.h"
 #include "wifiqrcode.h"
 
@@ -63,6 +64,9 @@ void Plugin::registerTypes(const char *uri)
     qmlRegisterType<QrCodeItem>(uri, 1, 0, "QrCode");
     qmlRegisterSingletonType<WifiQrCode>(uri, 1, 0, "WifiQrCode",
         [](QQmlEngine *, QJSEngine *) -> QObject * { return new WifiQrCode(); });
+    // Whether a process is still there, e.g. the job behind a ProgressDashboard.
+    qmlRegisterSingletonType<ProcessInfo>(uri, 1, 0, "ProcessInfo",
+        [](QQmlEngine *, QJSEngine *) -> QObject * { return new ProcessInfo(); });
 }
 
 void Plugin::initializeEngine(QQmlEngine *engine, const char *uri)

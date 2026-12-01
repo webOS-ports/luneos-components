@@ -14,6 +14,7 @@ uri = LuneOS.Components
 HEADERS += \
     artworkcache.h \
     plugin.h \
+    processinfo.h \
     qrcodeitem.h \
     qrencoder.h \
     wifiqrcode.h
@@ -21,6 +22,7 @@ HEADERS += \
 SOURCES += \
     artworkcache.cpp \
     plugin.cpp \
+    processinfo.cpp \
     qrcodeitem.cpp \
     qrencoder.cpp \
     wifiqrcode.cpp

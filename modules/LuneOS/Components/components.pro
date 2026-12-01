@@ -27,6 +27,7 @@ QML_FILES = ActionSheet.qml \
             Page.qml \
             PageStackWindow.qml \
             PlaceholderImage.qml \
+            ProgressDashboard.qml \
             PrintDialog.qml \
             PromptDialog.qml \
             ProxyAuthenticationDialog.qml \

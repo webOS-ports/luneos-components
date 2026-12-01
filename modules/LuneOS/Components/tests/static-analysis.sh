@@ -6,7 +6,8 @@
 # the Free Software Foundation; version 3.
 #
 # static-analysis.sh - static-analysis gate for LuneOS.Components' C++
-# (plugin/artworkcache.cpp, qrencoder.cpp, qrcodeitem.cpp, wifiqrcode.cpp):
+# (plugin/artworkcache.cpp, processinfo.cpp, qrencoder.cpp, qrcodeitem.cpp,
+# wifiqrcode.cpp):
 #
 #   gcc -fanalyzer    at -O0 and -O2
 #   clang analyzer    with the alpha checkers for unix, security and core
@@ -31,8 +32,8 @@ TRIPLE=$(ls "$U/c++/$CXXV" | grep -- -linux | head -1)
 FLAGS="-std=c++17 -fPIC -nostdinc++ -isystem $U/c++/$CXXV -isystem $U/c++/$CXXV/$TRIPLE --sysroot=$SYSROOT
  -isystem $U -isystem $U/QtCore -isystem $U/QtGui -isystem $U/QtQml -isystem $U/QtQmlIntegration
  -isystem $U/QtQuick -isystem $U/QtSvg -DHAVE_QRENCODE -I$DIR"
-SOURCES="artworkcache.cpp qrencoder.cpp qrcodeitem.cpp wifiqrcode.cpp"
-OURS='(artworkcache|qrencoder|qrcodeitem|wifiqrcode)[.](cpp|h)'
+SOURCES="artworkcache.cpp processinfo.cpp qrencoder.cpp qrcodeitem.cpp wifiqrcode.cpp"
+OURS='(artworkcache|processinfo|qrencoder|qrcodeitem|wifiqrcode)[.](cpp|h)'
 fail=0
 
 report() {

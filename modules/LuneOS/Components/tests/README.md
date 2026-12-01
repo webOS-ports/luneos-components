@@ -13,6 +13,11 @@ gtest, for the module's C++:
   the path read out of an `image://artwork` id, drawing where nothing can be
   kept, and many requests for one picture at once.
 
+- `test_processinfo.cpp`: `ProcessInfo`, which `ProgressDashboard` asks
+  whether a job's process is still there: this process on the real `/proc`,
+  a pid folder there or not (a plain file of that name is no process), and
+  pids that are 0, negative or too big for `pid_t` never looked up.
+
 - `test_wifiqrcode.cpp`: the `WIFI:` text behind `WifiQrCode`: what Android
   and GNOME Settings write, fields in any order and case, backslash escapes
   and quoted values, the first of a key winning, a missing `T:`, `nopass`
@@ -47,7 +52,7 @@ own Qt. ThreadSanitizer likewise, natively:
 ## Static analysis
 
 `static-analysis.sh` runs gcc `-fanalyzer`, the clang analyzer, clang-tidy,
-cppcheck and flawfinder over `plugin/artworkcache.cpp`, `qrencoder.cpp`,
+cppcheck and flawfinder over `plugin/artworkcache.cpp`, `processinfo.cpp`, `qrencoder.cpp`,
 `qrcodeitem.cpp` and `wifiqrcode.cpp`:
 
     APP_SYSROOT=<.../recipe-sysroot> tests/static-analysis.sh
