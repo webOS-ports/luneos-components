@@ -26,6 +26,7 @@ QML_FILES = ActionSheet.qml \
             ListDelegateSeparator.qml \
             Page.qml \
             PageStackWindow.qml \
+            PasswordRevealToggle.qml \
             PlaceholderImage.qml \
             ProgressDashboard.qml \
             PrintDialog.qml \

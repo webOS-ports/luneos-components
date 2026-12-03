@@ -21,6 +21,7 @@ import QtQuick.Controls 2.2
 import QtQuick.Controls.LuneOS 2.0
 // Units & font sizes
 import LunaNext.Common 0.1
+import LuneOS.Components 1.0
 import LuneOS.Forms 1.0
 
 /*
@@ -34,20 +35,39 @@ import LuneOS.Forms 1.0
  * "acceptable" turns the edge red. It belongs to the field rather than the
  * page, so a field cannot be left looking valid while the button that
  * depends on it is disabled.
+ *
+ * "revealable" puts a Show/Hide toggle at the right of a password field
+ * (echoMode Password or PasswordEchoOnEdit) for what was typed to be checked;
+ * see PasswordRevealToggle. Off by default: a field that is masked by design,
+ * such as the device passcode, stays masked. "revealed" says whether it is
+ * shown now; emptying the field or closing its page masks it again.
  */
 TextField {
     id: field
 
     property bool acceptable: true
+    property bool revealable: false
+    property alias revealed: revealToggle.revealed
 
     color: Colors.text
     leftPadding: Units.gu(1)
-    rightPadding: Units.gu(1)
+    rightPadding: revealToggle.visible ? revealToggle.width + Units.gu(2) : Units.gu(1)
 
     background: Rectangle {
         color: field.enabled ? Colors.fieldBackground : Colors.fieldDisabledBackground
         radius: Units.gu(0.6)
         border.color: field.acceptable ? Colors.fieldBorder : Colors.error
         border.width: 1
+    }
+
+    PasswordRevealToggle {
+        id: revealToggle
+        objectName: "passwordRevealToggle"
+        target: field
+        available: field.revealable && field.enabled
+        color: Colors.secondaryText
+        anchors.right: parent.right
+        anchors.rightMargin: Units.gu(1)
+        anchors.verticalCenter: parent.verticalCenter
     }
 }

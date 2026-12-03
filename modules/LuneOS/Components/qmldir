@@ -23,6 +23,7 @@ ListDelegateSeparator 1.0 ListDelegateSeparator.qml
 Page 1.0 Page.qml
 SpriteIcon 1.0 SpriteIcon.qml
 PageStackWindow 1.0 PageStackWindow.qml
+PasswordRevealToggle 1.0 PasswordRevealToggle.qml
 PlaceholderImage 1.0 PlaceholderImage.qml
 ProgressDashboard 1.0 ProgressDashboard.qml
 PrintDialog 1.0 PrintDialog.qml

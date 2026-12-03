@@ -35,6 +35,15 @@ Item {
 
     signal accepted(string username, string pass, bool savePwd);
 
+    // A Show/Hide toggle beside the password, on by default: this is the
+    // login prompt of a web page or proxy, where a mistyped password costs a
+    // round trip to find out. Emptying the field or closing the dialog masks
+    // it again; see PasswordRevealToggle.
+    property bool revealable: true
+    property alias passwordRevealed: revealToggle.revealed
+    // The password's TextInput, for what is not passed on here.
+    readonly property alias passwordInput: password
+
     // For tests, which have no keyboard: one this tall, when not negative.
     property alias keyboardHeightForTest: keyboard.heightForTest
 
@@ -283,6 +292,8 @@ Item {
                     anchors.leftMargin: Units.gu(1)
                     echoMode: TextInput.Password
                     passwordCharacter: "•"
+                    // Clear of the toggle, which sits over its right end
+                    rightPadding: revealToggle.visible ? revealToggle.width + Units.gu(2) : 0
                     clip: true
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -291,6 +302,16 @@ Item {
                     color: "black"
                     selectionColor: "#FFEA58"
                     selectedTextColor: "#000000"
+                }
+
+                PasswordRevealToggle {
+                    id: revealToggle
+                    objectName: "passwordRevealToggle"
+                    target: password
+                    available: authDialog.revealable
+                    anchors.right: parent.right
+                    anchors.rightMargin: Units.gu(1.5)
+                    anchors.verticalCenter: parent.verticalCenter
                 }
             }
 
