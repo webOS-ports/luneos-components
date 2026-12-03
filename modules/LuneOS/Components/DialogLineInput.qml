@@ -34,6 +34,11 @@ Rectangle {
     property alias passwordCharacter: input.passwordCharacter
     // The line's TextInput, for what is not passed on here.
     readonly property alias textInput: input
+    // A Show/Hide toggle at the right of a password line; see
+    // PasswordRevealToggle. Off by default, so a line masked by design stays
+    // masked. Emptying the line or closing its dialog masks it again.
+    property bool revealable: false
+    property alias revealed: revealToggle.revealed
     signal accepted()
 
     // What the line holds with what the keyboard has not committed yet put
@@ -62,7 +67,7 @@ Rectangle {
         anchors.left: parent.left
         // Room between the frame and the first and last letters.
         leftPadding: Units.gu(1)
-        rightPadding: Units.gu(1)
+        rightPadding: revealToggle.visible ? revealToggle.width + Units.gu(2) : Units.gu(1)
         clip: true
         anchors.verticalCenter: parent.verticalCenter
         anchors.horizontalCenter: parent.horizontalCenter
@@ -72,5 +77,15 @@ Rectangle {
         selectionColor: "#FFEA58"
         selectedTextColor: "#000000"
         onAccepted: dialogLineInput.accepted()
+    }
+
+    PasswordRevealToggle {
+        id: revealToggle
+        objectName: "passwordRevealToggle"
+        target: input
+        available: dialogLineInput.revealable && dialogLineInput.enabled
+        anchors.right: parent.right
+        anchors.rightMargin: Units.gu(1)
+        anchors.verticalCenter: parent.verticalCenter
     }
 }
