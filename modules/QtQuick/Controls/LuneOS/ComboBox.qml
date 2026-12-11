@@ -66,7 +66,14 @@ T.ComboBox {
     //! [delegate]
     delegate: ItemDelegate {
         width: control.width
-        text: control.textRole ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole]) : modelData
+        // A JS array of objects reaches here as a QVariantList, which
+        // Array.isArray() does not recognise, and its entries' fields are not
+        // model roles: read them from modelData. A ListModel or C++ model
+        // has the role itself.
+        text: control.textRole
+              ? ((modelData !== null && typeof modelData === "object" && control.textRole in modelData)
+                 ? modelData[control.textRole] : model[control.textRole])
+              : modelData
         font.weight: control.currentIndex === index ? Font.DemiBold : Font.Normal
         checked: control.currentIndex == index
 
