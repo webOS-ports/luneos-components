@@ -22,4 +22,5 @@ QtObject {
     signal volumeDown
     signal keyPressed(int key)
     signal keyReleased(int key)
+    property bool passToWindow: false
 }
