@@ -21,7 +21,8 @@
 
 VolumeKeys::VolumeKeys(QObject *parent) :
     QObject(parent),
-    mVolumeUp(false)
+    mVolumeUp(false),
+    mPassToWindow(false)
 {
     mKeyRepeatDelayTimer.setSingleShot(true);
     mKeyRepeatDelayTimer.setInterval(700);
@@ -40,6 +41,17 @@ void VolumeKeys::stopKeyRepeat()
 {
     mKeyRepeatDelayTimer.stop();
     mKeyRepeatTimer.stop();
+}
+
+void VolumeKeys::setPassToWindow(bool pass)
+{
+    if (mPassToWindow == pass)
+        return;
+    mPassToWindow = pass;
+    // A key held as the window takes the keys over changes the volume no more.
+    if (pass)
+        stopKeyRepeat();
+    emit passToWindowChanged();
 }
 
 void VolumeKeys::changeVolume()
@@ -61,6 +73,10 @@ bool VolumeKeys::eventFilter(QObject *, QEvent *event)
                 else
                     emit keyReleased(keyEvent->key());
             }
+
+            // The window in front has them (setPassToWindow stopped any repeat).
+            if (mPassToWindow)
+                return false;
 
             if (event->type() == QEvent::KeyPress) {
                 // Key down: set which way to change the volume on each repeat, start the repeat delay timer and change the volume once

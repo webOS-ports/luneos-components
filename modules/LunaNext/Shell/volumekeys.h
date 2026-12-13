@@ -25,11 +25,22 @@
 class VolumeKeys : public QObject
 {
     Q_OBJECT
+    /*!
+     * The volume keys go on to the window that has the keyboard, as any other
+     * key does, instead of changing the volume: an application in front that
+     * asked for them (a camera, for its shutter). keyPressed and keyReleased
+     * are still emitted. A key held as this turns on stops changing the
+     * volume.
+     */
+    Q_PROPERTY(bool passToWindow READ passToWindow WRITE setPassToWindow NOTIFY passToWindowChanged)
 public:
     explicit VolumeKeys(QObject *parent = 0);
     ~VolumeKeys();
 
     virtual bool eventFilter(QObject *watched, QEvent *event);
+
+    bool passToWindow() const { return mPassToWindow; }
+    void setPassToWindow(bool pass);
 
 signals:
     void volumeUp();
@@ -45,6 +56,8 @@ signals:
     void keyPressed(int key);
     void keyReleased(int key);
 
+    void passToWindowChanged();
+
 private slots:
     void changeVolume();
 
@@ -52,6 +65,7 @@ private:
     QTimer mKeyRepeatDelayTimer;
     QTimer mKeyRepeatTimer;
     bool mVolumeUp;
+    bool mPassToWindow;
 
     void stopKeyRepeat();
 };
