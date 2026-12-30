@@ -49,11 +49,11 @@ T.Button {
                              contentItem.implicitHeight + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
+    padding: Units.gu(0.8)
     // In grid units: a few pixels are next to nothing on a dense screen, and a
     // text wider than the button's usual width then touches both edges.
-    leftPadding: Units.gu(1)
-    rightPadding: Units.gu(1)
+    leftPadding: padding + Units.gu(0.2)
+    rightPadding: padding + Units.gu(0.2)
 
     font.family: "Prelude"
     font.pixelSize: FontUtils.sizeToPixels("medium")
