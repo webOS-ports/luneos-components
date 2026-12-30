@@ -50,8 +50,10 @@ T.Button {
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
     padding: 6
-    leftPadding: padding + 2
-    rightPadding: padding + 2
+    // In grid units: a few pixels are next to nothing on a dense screen, and a
+    // text wider than the button's usual width then touches both edges.
+    leftPadding: Units.gu(1)
+    rightPadding: Units.gu(1)
 
     font.family: "Prelude"
     font.pixelSize: FontUtils.sizeToPixels("medium")
