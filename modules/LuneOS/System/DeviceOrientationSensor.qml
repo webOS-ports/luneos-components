@@ -29,6 +29,10 @@ Accelerometer {
     signal sampled(real x, real y, real z)
 
     active: true
+    // Ten samples a second are enough to see a turn. Unasked, a sensor sends at
+    // its own rate: sensorfw's IIO adaptor polled every 10 ms, a seventh of a
+    // processor core for as long as the screen was on (SM-T713).
+    dataRate: 10
     onErrorChanged: if (error !== 0) console.warn("DeviceOrientation: accelerometer error " + error)
     onReadingChanged: {
         if (reading)
