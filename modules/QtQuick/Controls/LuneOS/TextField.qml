@@ -36,9 +36,8 @@
 
 import QtQuick 2.12
 import QtQuick.Templates 2.12 as T
-import QtQuick.Effects
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
 T.TextField {
     id: control
@@ -50,14 +49,14 @@ T.TextField {
 
     property bool showBg:true
 
-    padding: 6
-    leftPadding: padding + 5
-    rightPadding: padding + 5
-    topPadding: padding + 5
-    bottomPadding: padding + 5
+    // Onyx's Input.css: a 14px frame its text reaches 4px into at the sides
+    // and 2px above and below
+    padding: WebOSPx.px(10)
+    topPadding: WebOSPx.px(12)
+    bottomPadding: WebOSPx.px(12)
 
     opacity: enabled ? 1 : 0.3
-    color: "#353637"
+    color: "#333333"
     //! Legacy's own selection: yellow with black letters on it. #FFEA58 is the
     //! value every application of the era showed, straight out of Mojo's
     //! global-base.css: "::selection { background: #ffea58; color: #000 }". The
@@ -69,8 +68,8 @@ T.TextField {
     verticalAlignment: TextInput.AlignVCenter
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(18)
+    font.weight: Font.Normal
 
     Text {
         id: placeholder
@@ -81,7 +80,7 @@ T.TextField {
 
         text: control.placeholderText
         font: control.font
-        color: "#646464"
+        color: "#888888"
         horizontalAlignment: control.horizontalAlignment
         verticalAlignment: control.verticalAlignment
         visible: !control.length && !control.preeditText && (!control.activeFocus || control.horizontalAlignment !== Qt.AlignHCenter)
@@ -94,23 +93,12 @@ T.TextField {
     }
 
     //! [background]
-    //! Darkens the artwork, keeping its alpha, until the field has focus.
-    //! Colorizing with a black colour of alpha a scales the colour by 1 - a,
-    //! which is what the ColorOverlay this replaced did.
-    background: MultiEffect {
-        anchors.fill: control
-        source: bgImage
-        colorization: 1.0
-        colorizationColor: control.activeFocus? "transparent" : "#60000000";
-
-        BorderImage {
-            id: bgImage
-            source: "images/input-focus.png"
-            anchors.fill: parent
-            border.left: 10; border.top: 10
-            border.right: 10; border.bottom: 10
-            visible: false
-        }
+    // Onyx's boxed input: input-default.png, and its glowing twin with focus
+    background: ArtBorderImage {
+        source: control.activeFocus ? "images/input-default-focus.png" : "images/input-default.png"
+        border.left: 9; border.top: 9
+        border.right: 9; border.bottom: 9
+        visible: control.showBg
     }
     //! [background]
 }

@@ -78,7 +78,7 @@ GroupBox {
                 }
 
                 width: rowsColumn.width
-                y: row ? row.y + row.height - 1 : 0
+                y: row ? row.y + row.height - WebOSPx.line(1) : 0
                 visible: shown && !lastShown
             }
         }

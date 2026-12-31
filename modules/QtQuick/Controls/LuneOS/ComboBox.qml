@@ -52,15 +52,15 @@ T.ComboBox {
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    spacing: 8
-    padding: 6
-    leftPadding: padding + 6
-    rightPadding: padding + 6
+    // Enyo's ListSelector: 34px high, the value 6px from an arrow that sits
+    // at the very end of the row
+    spacing: WebOSPx.px(6)
+    padding: 0
 
-    opacity: enabled ? 1 : 0.3
+    opacity: enabled ? 1 : 0.5
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
+    font.pixelSize: WebOSPx.px(16)
     font.weight: Font.Normal
 
     //! [delegate]
@@ -74,7 +74,7 @@ T.ComboBox {
               ? ((modelData !== null && typeof modelData === "object" && control.textRole in modelData)
                  ? modelData[control.textRole] : model[control.textRole])
               : modelData
-        font.weight: control.currentIndex === index ? Font.DemiBold : Font.Normal
+        font.pixelSize: WebOSPx.px(16)
         checked: control.currentIndex == index
 
         property int myIndex: index
@@ -92,8 +92,8 @@ T.ComboBox {
         x: control.mirrored ? control.leftPadding : control.width - width - control.rightPadding
         y: control.topPadding + (control.availableHeight - height) / 2
         source: "images/menu-arrow.png"
-        width: 15
-        height: 10
+        width: WebOSPx.px(14)
+        height: WebOSPx.px(10)
     }
     //! [indicator]
 
@@ -116,7 +116,9 @@ T.ComboBox {
     //! [contentItem]
 
     //! [background]
-    background: Item { }
+    background: Item {
+        implicitHeight: WebOSPx.px(34)
+    }
     //! [background]
 
     //! [popup]
@@ -134,8 +136,8 @@ T.ComboBox {
         y: control.height - (control.visualFocus ? 0 : 1)
         width: control.width
         implicitHeight: Math.min(listview.contentHeight, maximumHeight)
-        topMargin: 6
-        bottomMargin: 6
+        topMargin: WebOSPx.px(6)
+        bottomMargin: WebOSPx.px(6)
 
         contentItem: ListView {
                 id: listview
@@ -148,13 +150,16 @@ T.ComboBox {
                 T.ScrollIndicator.vertical: ScrollIndicator { }
         }
 
-        background: BorderImage {
-            source: "images/popupselect-background.png"
-            x: -9; y: -13
-            width: parent.width + 9 + 9
-            height: parent.height + 13 + 13
-            border.left: 15; border.top: 19
-            border.right: 15; border.bottom: 19
+        // Item: a popup resizes its background to its own size
+        background: Item {
+            ArtBorderImage {
+                source: "images/popupselect-background.png"
+                x: -WebOSPx.px(6); y: -WebOSPx.px(8)
+                width: parent.width - 2 * x
+                height: parent.height - 2 * y
+                border.left: 15; border.top: 19
+                border.right: 15; border.bottom: 19
+            }
         }
     }
     //! [popup]

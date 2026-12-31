@@ -26,7 +26,8 @@ QML_FILES = AppHeader.qml \
             SettingsPageContent.qml \
             StatusNotice.qml
 
-RESOURCE_FILES = images/toolbar-light.png
+RESOURCE_FILES = images/toolbar-light.png \
+                 images/header-shadow.png
 
 QMLDIR_FILE = qmldir
 

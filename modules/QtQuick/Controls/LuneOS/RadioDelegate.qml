@@ -50,8 +50,8 @@ T.RadioDelegate {
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 12
-    spacing: 12
+    padding: WebOSPx.px(10)
+    spacing: WebOSPx.px(10)
 
     readonly property int _index: typeof index !== 'undefined' ? index : 0
     readonly property int _totalCount: ((!!ListView.view) && (!!ListView.view.model)) ? (ListView.view.model.count || ListView.view.model.length || 0) : 0
@@ -59,8 +59,8 @@ T.RadioDelegate {
     readonly property bool _reallyUseCollapsedLayout: _useCollapsedLayout && _totalCount>0 && index >= 0
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(18)
+    font.weight: Font.Normal
 
     //! [contentItem]
     contentItem: Text {
@@ -69,7 +69,7 @@ T.RadioDelegate {
 
         text: control.text
         font: control.font
-        color: control.enabled ? "#26282a" : "#bdbebf"
+        color: control.enabled ? "#333333" : "#828282"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignHCenter
@@ -87,15 +87,15 @@ T.RadioDelegate {
     //! [indicator]
 
     //! [background]
-    background: BorderImage {
+    background: ArtBorderImage {
         property string _positionButton: _totalCount === 1 ? "single" :
                                             _index === 0 ? "first" :
                                                _index === _totalCount-1 ? "last" : "middle"
         property string _pressed: (control.pressed || control.checked) ? "-pressed" : ""
         source: "images/radiobutton-"+_positionButton+_pressed+".png"
         width: control.width; height: control.height
-        border.left: 5; border.top: 5
-        border.right: 5; border.bottom: 5
+        border.left: 9; border.top: 9
+        border.right: 9; border.bottom: 9
         visible: _reallyUseCollapsedLayout
     }
     //! [background]

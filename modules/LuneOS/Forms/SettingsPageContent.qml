@@ -40,7 +40,7 @@ Flickable {
     property alias spacing: contentColumn.spacing
     // Widen or narrow the column for a page that needs it (a list of printers
     // can take more width than a column of switches).
-    property real maximumContentWidth: Units.gu(56)
+    property real maximumContentWidth: WebOSPx.px(500)
 
     readonly property real columnWidth: contentColumn.width
 
@@ -48,7 +48,7 @@ Flickable {
     anchors.margins: Units.gu(1)
 
     contentWidth: width
-    contentHeight: contentColumn.height
+    contentHeight: contentColumn.y + contentColumn.height
     flickableDirection: Flickable.AutoFlickIfNeeded
     clip: true
 
@@ -57,6 +57,12 @@ Flickable {
 
         width: Math.min(pageContent.width, pageContent.maximumContentWidth)
         x: (pageContent.width - width) / 2
-        spacing: Units.gu(2)
+        y: WebOSPx.px(20)
+        // Enyo's 8px from one group to the next, which the clear edge of the
+        // groups' picture makes look like 12
+        spacing: WebOSPx.px(8)
+
+        // ExplanationText lines itself up with the groups here
+        readonly property bool isPageColumn: true
     }
 }

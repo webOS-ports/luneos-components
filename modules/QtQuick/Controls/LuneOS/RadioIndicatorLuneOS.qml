@@ -36,7 +36,13 @@
 
 import QtQuick 2.12
 
+import QtQuick.Controls.LuneOS 2.0
+
 Image {
+    // Mojo's radio button; its picture, like the others, is 1.5 to a pixel
+    width: WebOSPx.px(28)
+    height: WebOSPx.px(28)
+
     property Item control
 
     source: control.checked || control.pressed ? "images/radiobutton-indicator-pressed.png" : "images/radiobutton-indicator.png"

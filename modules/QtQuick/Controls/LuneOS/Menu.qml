@@ -80,10 +80,10 @@ T.Menu {
                              contentItem ? contentItem.implicitHeight : 0) + topPadding + bottomPadding
 
     margins: 0
-    leftPadding: _appMenuStyle ? Math.round(1 * _px) : 20
-    rightPadding: _appMenuStyle ? Math.round(10 * _px) : 20
-    topPadding: _appMenuStyle ? 0 : 10
-    bottomPadding: _appMenuStyle ? Math.round(20 * _px) : 10
+    leftPadding: _appMenuStyle ? Math.round(1 * _px) : WebOSPx.px(13)
+    rightPadding: _appMenuStyle ? Math.round(10 * _px) : WebOSPx.px(13)
+    topPadding: _appMenuStyle ? 0 : WebOSPx.px(8)
+    bottomPadding: _appMenuStyle ? Math.round(20 * _px) : WebOSPx.px(8)
 
     readonly property bool _appMenuStyle: LuneOSMenu.appMenuStyle
 
@@ -119,9 +119,9 @@ T.Menu {
     //! [background]
     background: Item {
         // The app menu's frame is at least 210px wide, 10px of it left of the menu
-        implicitWidth: _appMenuStyle ? Math.round(200 * control._px) : generalStyleBg.implicitWidth
-        implicitHeight: _appMenuStyle ? 0 : generalStyleBg.implicitHeight
-        BorderImage {
+        implicitWidth: Math.round(200 * control._px)
+        implicitHeight: 0
+        ArtBorderImage {
             id: generalStyleBg
             source: "images/menu-background.png"
             border.left: 20; border.top: 20

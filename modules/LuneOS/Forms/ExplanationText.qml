@@ -15,7 +15,7 @@
  */
 
 import QtQuick 2.9
-import QtQuick.Controls 2.2
+import QtQuick.Templates 2.12 as T
 // Drawn by the LuneOS style even in an app that runs with Qt's default
 // style (Phone does): these are the platform's rows, not the app's
 import QtQuick.Controls.LuneOS 2.0
@@ -28,12 +28,19 @@ import LuneOS.Forms 1.0
  * the setting above it actually does ("explanation-text" / "accounts-body-text"
  * in the Mojo and Enyo stylesheets).
  */
-Label {
+T.Label {
     width: parent ? parent.width : implicitWidth
 
     wrapMode: Text.WordWrap
     color: Colors.secondaryText
-    font.pixelSize: FontUtils.sizeToPixels("small")
+    font.family: "Prelude"
+    // screenlock.css's accounts-body-text: 16px, in line with the rows' text and
+    // tucked up under the group it explains
+    readonly property bool _onPage: !!parent && parent.isPageColumn === true
+    leftPadding: _onPage ? WebOSPx.px(12) : 0
+    rightPadding: leftPadding
+    topPadding: _onPage ? -WebOSPx.px(6) : 0
+    font.pixelSize: WebOSPx.px(16)
 
     /*
      * An empty explanation should not leave a gap in the column - which

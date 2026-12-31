@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+
 T.SpinBox {
     id: control
 
@@ -50,7 +52,10 @@ T.SpinBox {
                              down.indicator ? down.indicator.implicitHeight : 0)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
+    padding: WebOSPx.px(6)
+
+    font.family: "Prelude"
+    font.pixelSize: WebOSPx.px(16)
     leftPadding: padding + (control.mirrored ? (up.indicator ? up.indicator.width : 0) : (down.indicator ? down.indicator.width : 0))
     rightPadding: padding + (control.mirrored ? (down.indicator ? down.indicator.width : 0) : (up.indicator ? up.indicator.width : 0))
 
@@ -69,7 +74,7 @@ T.SpinBox {
         opacity: control.enabled ? 1 : 0.3
 
         font: control.font
-        color: "#353637"
+        color: "#333333"
         selectionColor: "#FFEA58"
         selectedTextColor: "#000000"
         horizontalAlignment: Qt.AlignHCenter
@@ -80,14 +85,14 @@ T.SpinBox {
         inputMethodHints: Qt.ImhFormattedNumbersOnly
 
         Rectangle {
-            x: -6 - (down.indicator ? 1 : 0)
-            y: -6
+            x: -control.padding - (down.indicator ? 1 : 0)
+            y: -control.padding
             width: control.width - (up.indicator ? up.indicator.width - 1 : 0) - (down.indicator ? down.indicator.width - 1 : 0)
             height: control.height
             visible: control.activeFocus
             color: "transparent"
             border.color: "#0066ff"
-            border.width: 2
+            border.width: WebOSPx.px(2)
         }
     }
     //! [contentItem]
@@ -96,23 +101,23 @@ T.SpinBox {
     up.indicator: Rectangle {
         x: control.mirrored ? 0 : parent.width - width
         height: parent.height
-        implicitWidth: 40
-        implicitHeight: 40
+        implicitWidth: WebOSPx.px(40)
+        implicitHeight: WebOSPx.px(40)
         color: up.pressed ? "#d0d0d0" : "#e0e0e0"
 
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
             width: parent.width / 3
-            height: 2
-            color: enabled ? "#353637" : "#bdbebf"
+            height: WebOSPx.px(2)
+            color: enabled ? "#333333" : "#bdbebf"
         }
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
-            width: 2
+            width: WebOSPx.px(2)
             height: parent.width / 3
-            color: enabled ? "#353637" : "#bdbebf"
+            color: enabled ? "#333333" : "#bdbebf"
         }
     }
     //! [up.indicator]
@@ -121,16 +126,16 @@ T.SpinBox {
     down.indicator: Rectangle {
         x: control.mirrored ? parent.width - width : 0
         height: parent.height
-        implicitWidth: 40
-        implicitHeight: 40
+        implicitWidth: WebOSPx.px(40)
+        implicitHeight: WebOSPx.px(40)
         color: down.pressed ? "#d0d0d0" : "#e0e0e0"
 
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
             width: parent.width / 3
-            height: 2
-            color: enabled ? "#353637" : "#bdbebf"
+            height: WebOSPx.px(2)
+            color: enabled ? "#333333" : "#bdbebf"
         }
     }
     //! [down.indicator]
@@ -138,7 +143,7 @@ T.SpinBox {
     //! [background]
     background: Rectangle {
         opacity: control.enabled ? 1 : 0.3
-        implicitWidth: 140
+        implicitWidth: WebOSPx.px(140)
         border.color: "#e0e0e0"
     }
     //! [background]

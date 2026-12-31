@@ -37,43 +37,51 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+
+/*
+ * Enyo's Slider, from Onyx's Slider.css: a 10px track in the middle of a 52px
+ * row and a handle in a 40px picture, whose centre runs from one end of the
+ * track to the other. The negative padding is half that picture: the handle
+ * moves within the padding, and the drag is worked out from the same.
+ */
 T.Slider {
     id: control
 
-    implicitWidth: Math.max(background ? background.implicitWidth : 0,
-                                     handle ? handle.implicitWidth : 0) + leftPadding + rightPadding
-    implicitHeight: Math.max(background ? background.implicitHeight : 0,
-                                      handle ? handle.implicitHeight : 0) + topPadding + bottomPadding
+    readonly property bool _horizontal: control.orientation === Qt.Horizontal
+    readonly property real _overhang: WebOSPx.px(20)
 
-    padding: 6
+    implicitWidth: _horizontal ? WebOSPx.px(200) : WebOSPx.px(40)
+    implicitHeight: _horizontal ? WebOSPx.px(52) : WebOSPx.px(200)
+
+    leftPadding: _horizontal ? -_overhang : 0
+    rightPadding: leftPadding
+    topPadding: _horizontal ? 0 : -_overhang
+    bottomPadding: topPadding
+
+    opacity: enabled ? 1 : 0.4
 
     //! [handle]
     handle: Image {
-        x: control.leftPadding + (horizontal ? control.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
-        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : control.visualPosition * (control.availableHeight - height))
-        source: control.pressed ?  "images/slider-handle-pressed.png" : "images/slider-handle.png"
-        opacity: control.enabled ? 1 : 0.3
-
-        readonly property bool horizontal: control.orientation === Qt.Horizontal
+        x: control.leftPadding + (control._horizontal ? control.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
+        y: control.topPadding + (control._horizontal ? (control.availableHeight - height) / 2 : control.visualPosition * (control.availableHeight - height))
+        width: WebOSPx.px(40)
+        height: WebOSPx.px(40)
+        source: control.pressed ? "images/slider-handle-pressed.png" : "images/slider-handle.png"
+        smooth: true
     }
     //! [handle]
 
     //! [background]
-    background: BorderImage {
-        source: horizontal ? "images/slider-track.png" : "images/slider-track-vertical.png"
+    background: ArtBorderImage {
+        source: control._horizontal ? "images/slider-track.png" : "images/slider-track-vertical.png"
+        border.left: control._horizontal ? 6 : 0; border.right: border.left
+        border.top: control._horizontal ? 0 : 6; border.bottom: border.top
 
-        border.left: 6; border.top: 6
-        border.right: 6; border.bottom: 6
-
-        opacity: control.enabled ? 1 : 0.3
-
-        x: control.leftPadding + (horizontal ? 0 : (control.availableWidth - width) / 2)
-        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : 0)
-        width: horizontal ? control.availableWidth : implicitWidth
-        height: horizontal ? implicitHeight : control.availableHeight
-        scale: horizontal && control.mirrored ? -1 : 1
-
-        readonly property bool horizontal: control.orientation === Qt.Horizontal
+        x: control._horizontal ? 0 : (control.width - width) / 2
+        y: control._horizontal ? (control.height - height) / 2 : 0
+        width: control._horizontal ? control.width : WebOSPx.px(10)
+        height: control._horizontal ? WebOSPx.px(10) : control.height
     }
     //! [background]
 }

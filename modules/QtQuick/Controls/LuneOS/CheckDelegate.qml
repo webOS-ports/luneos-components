@@ -37,18 +37,27 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+
 T.CheckDelegate {
     id: control
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
-                            contentItem.implicitWidth + leftPadding + rightPadding)
+                            contentItem.implicitWidth + 2 * padding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight,
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 12
-    spacing: 12
+    readonly property bool isFormRow: true
+    // In a group, the group has padded the sides
+    padding: WebOSPx.px(10)
+    leftPadding: WebOSPx.groupInset(control) > 0 ? 0 : padding
+    rightPadding: leftPadding
+    spacing: WebOSPx.px(10)
+
+    font.family: "Prelude"
+    font.pixelSize: WebOSPx.px(18)
 
     //! [contentItem]
     contentItem: Text {
@@ -57,7 +66,7 @@ T.CheckDelegate {
 
         text: control.text
         font: control.font
-        color: control.enabled ? "#26282a" : "#bdbebf"
+        color: control.enabled ? "#333333" : "#828282"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignLeft
@@ -76,8 +85,8 @@ T.CheckDelegate {
 
     //! [background]
     background: Rectangle {
-        implicitWidth: 100
-        implicitHeight: 40
+        implicitWidth: WebOSPx.px(100)
+        implicitHeight: WebOSPx.px(43)
         visible: control.down || control.highlighted
         color: control.down ? "#bdbebf" : "#eeeeee"
     }

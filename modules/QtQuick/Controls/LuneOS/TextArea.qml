@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.12 as T
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
 T.TextArea {
     id: control
@@ -49,21 +49,21 @@ T.TextArea {
                              background ? background.implicitHeight : 0,
                              placeholder.implicitHeight + topPadding + bottomPadding)
 
-    padding: 6
-    leftPadding: padding + 5
-    rightPadding: padding + 5
-    topPadding: padding + 5
-    bottomPadding: padding + 5
+    // Onyx's Input.css: a 14px frame its text reaches 4px into at the sides
+    // and 2px above and below
+    padding: WebOSPx.px(10)
+    topPadding: WebOSPx.px(12)
+    bottomPadding: WebOSPx.px(12)
 
     opacity: enabled ? 1 : 0.2
-    color: "#353637"
+    color: "#333333"
     //! Legacy's own selection - see TextField.qml.
     selectionColor: "#FFEA58"
     selectedTextColor: "#000000"
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(18)
+    font.weight: Font.Normal
 
     Text {
         id: placeholder
@@ -74,7 +74,7 @@ T.TextArea {
 
         text: control.placeholderText
         font: control.font
-        color: "#646464"
+        color: "#888888"
         horizontalAlignment: control.horizontalAlignment
         verticalAlignment: control.verticalAlignment
         visible: !control.length && !control.preeditText && (!control.activeFocus || control.horizontalAlignment !== Qt.AlignHCenter)
@@ -86,11 +86,10 @@ T.TextArea {
         control: control
     }
 
-    background: BorderImage {
+    background: ArtBorderImage {
         source: "images/input-focus.png"
-        anchors.fill: control
-        border.left: 10; border.top: 10
-        border.right: 10; border.bottom: 10
+        border.left: 21; border.top: 21
+        border.right: 21; border.bottom: 21
         visible: control.activeFocus
     }
 }

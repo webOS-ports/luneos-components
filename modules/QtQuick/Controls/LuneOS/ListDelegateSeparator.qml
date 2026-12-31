@@ -1,4 +1,5 @@
 import QtQuick 2.0
+import QtQuick.Controls.LuneOS 2.0
 
 Item {
     property int index: 0;
@@ -8,28 +9,30 @@ Item {
     property bool showSeparator: index < count - 1
 
     Rectangle {
-        y: parent.height-1
-        height: 1
+        y: parent.height - WebOSPx.line(1)
+        height: WebOSPx.line(1)
         width: parent.width
         color: '#ADADAD'
         visible: showSeparator && !isHorizontal
     }
     Rectangle {
         y: parent.height
-        height: 1
+        height: WebOSPx.line(1)
         width: parent.width
         color: '#ECECEC'
         visible: showSeparator && !isHorizontal
     }
     Rectangle {
-        x: parent.width-1
+        x: parent.width - WebOSPx.line(1)
+        height: parent.height
+        width: WebOSPx.line(1)
         color: '#ADADAD'
         visible: showSeparator && isHorizontal
     }
     Rectangle {
         x: parent.width
         height: parent.height
-        width: 1
+        width: WebOSPx.line(1)
         color: '#ECECEC'
         visible: showSeparator && isHorizontal
     }

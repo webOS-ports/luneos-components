@@ -25,10 +25,11 @@ import QtQuick.Controls.LuneOS 2.0
 import LunaNext.Common 0.1
 
 /*
- * The light toolbar at the top of a settings-style app: the app's icon, its
- * bold title and the current page's action on the right. Settings'
- * CategoryHeader, with Messwerk's additions - a title that elides before it
- * reaches the action, and a smaller title for a narrow window.
+ * The light toolbar at the top of a settings-style app: the app's icon and its
+ * title, together in the middle, and the current page's action on the right.
+ * webOS's preference apps all wore this: a 54px enyo-toolbar-light with a 48px
+ * icon, 10px, and the title in 20px type, over a 3px shadow. A title that
+ * would run into the action moves over, then shrinks, and only then elides.
  *
  * Going back is normally left to the back gesture. "showBack" puts a Back
  * key in front as well, for an app that is often driven without the gesture
@@ -43,8 +44,8 @@ Pane {
     // for next to this file instead of the app's.
     property url icon
     property alias actionComponent: actionLoader.sourceComponent
-    // A smaller title, for a header that has little room - set it from the
-    // window, e.g. "compact: width < Units.gu(50)".
+    // The header has little room: with a Back key the icon goes. The title
+    // finds its own size.
     property bool compact: false
     property bool showBack: false
 
@@ -52,9 +53,39 @@ Pane {
 
     padding: 0
 
-    background: Image {
-        source: "images/toolbar-light.png"
-        fillMode: Image.Stretch
+    implicitHeight: WebOSPx.px(54)
+    // The shadow falls on the page, which is declared after the header
+    z: 1
+
+    background: Item {
+        ArtBorderImage {
+            anchors.fill: parent
+            source: Qt.resolvedUrl("images/toolbar-light.png")
+            border.left: 6; border.top: 3
+            border.right: 6; border.bottom: 3
+            horizontalTileMode: BorderImage.Repeat
+        }
+        Image {
+            anchors.top: parent.bottom
+            width: parent.width
+            height: WebOSPx.px(3)
+            source: "images/header-shadow.png"
+        }
+    }
+
+    // The room between the Back key and the action, and where the icon and
+    // title start in it: centred in the header if they fit there
+    readonly property real _left: backButton.x + backButton.width + WebOSPx.px(10)
+    readonly property real _right: width - (actionLoader.width > 0 ? actionLoader.width + WebOSPx.px(25) : WebOSPx.px(10))
+    readonly property real _iconRoom: iconImage.visible ? iconImage.width + WebOSPx.px(10) : 0
+    readonly property real _contentWidth: Math.min(_iconRoom + Math.ceil(titleMetrics.advanceWidth) + 2, _right - _left)
+    readonly property real _contentX: Math.max(_left, Math.min((width - _contentWidth) / 2, _right - _contentWidth))
+
+    TextMetrics {
+        id: titleMetrics
+        font.family: "Prelude"
+        font.pixelSize: WebOSPx.px(20)
+        text: root.title
     }
 
     Button {
@@ -75,10 +106,9 @@ Pane {
     Image {
         id: iconImage
 
-        anchors.left: backButton.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.margins: Units.gu(1)
+        x: root._contentX
+        anchors.verticalCenter: parent.verticalCenter
+        height: Math.min(WebOSPx.px(48), parent.height)
         width: visible ? height : 0
         // In a compact header the icon gives way to the Back key: the title
         // is what says where you are
@@ -91,18 +121,17 @@ Pane {
     }
 
     Label {
-        // Bounded on both sides, so a long title elides before it reaches
-        // the page's action instead of running underneath it
-        anchors.left: iconImage.right
-        anchors.leftMargin: Units.gu(1)
-        anchors.right: actionLoader.left
-        anchors.rightMargin: Units.gu(1)
-        anchors.verticalCenter: parent.verticalCenter
+        // Bounded by the page's action, rather than running underneath it
+        x: root._contentX + root._iconRoom
+        width: root._contentWidth - root._iconRoom
+        height: parent.height
+        verticalAlignment: Text.AlignVCenter
 
         text: root.title
         elide: Text.ElideRight
-        font.pixelSize: FontUtils.sizeToPixels(root.compact ? "medium" : "large")
-        font.weight: Font.Bold
+        font.pixelSize: WebOSPx.px(20)
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: WebOSPx.px(14)
     }
 
     Loader {

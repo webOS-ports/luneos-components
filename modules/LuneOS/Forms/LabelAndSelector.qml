@@ -41,6 +41,9 @@ import LunaNext.Common 0.1
 Item {
     id: labelAndSelector
 
+    // A row of a group: brings its own room above and below (see GroupBox)
+    readonly property bool isFormRow: true
+
     property alias label: labelName.text
     property alias model: selector.model
     property alias currentIndex: selector.currentIndex
@@ -64,8 +67,8 @@ Item {
     // As wide as what it sits in, like LabelAndSwitch: a Column (FormGroup's)
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
-    height: Units.gu(6)
-    implicitHeight: Units.gu(6)
+    height: implicitHeight
+    implicitHeight: WebOSPx.px(54)
 
     Label {
         id: labelName
@@ -74,13 +77,15 @@ Item {
         anchors.rightMargin: Units.gu(1)
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: WebOSPx.px(18)
     }
 
     ComboBox {
         id: selector
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
+        // All of the row's height can be tapped
+        height: parent.height
         /*
          * gu(24) where there is room, otherwise whatever is left once the
          * label has what it needs, down to a floor of gu(12) - which still

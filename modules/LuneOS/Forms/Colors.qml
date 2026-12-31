@@ -28,14 +28,14 @@ import QtQuick 2.9
  * negativeColor, for text.
  */
 QtObject {
-    // The page: the flat grey behind everything, and the gradient a page
-    // draws from top to bottom
+    // The page: Enyo's flat grey. The gradient's ends are kept for the apps
+    // that name them; webOS had none, so both are that grey
     readonly property color pageBackground: "#D8D8D8"
     readonly property color pageGradientTop: "#D8D8D8"
-    readonly property color pageGradientBottom: "#888888"
+    readonly property color pageGradientBottom: "#D8D8D8"
 
     // Text
-    readonly property color text: "#2a2929"
+    readonly property color text: "#333333"
     // Help text, sublabels, a placeholder value
     readonly property color secondaryText: "#666666"
     // Something went wrong; the same red as LuneOSButton.negativeColor

@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 import LuneOS.Components 1.0 as LC
 
 T.Popup {
@@ -97,19 +97,20 @@ T.Popup {
         return max;
     }
 
-    padding: 25
+    // Enyo's ModalDialog: content 20px inside the picture, of which the outer
+    // 10px are shadow
+    padding: WebOSPx.px(20)
 
     contentItem: Item { }
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(18)
+    font.weight: Font.Normal
 
-    background: BorderImage {
-        source: "images/dialog-bg.png"
-        anchors.fill: parent
-        border.left: 25; border.top: 25
-        border.right: 25; border.bottom: 25
+    background: ArtBorderImage {
+        source: "images/dialog.png"
+        border.left: 36; border.top: 63
+        border.right: 36; border.bottom: 36
     }
 
 }

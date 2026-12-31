@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+
 T.ScrollBar {
     id: control
 
@@ -45,14 +47,14 @@ T.ScrollBar {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    padding: 2
+    padding: WebOSPx.px(2)
 
     //! [contentItem]
     contentItem: Rectangle {
         id: handle
 
-        implicitWidth: 6
-        implicitHeight: 6
+        implicitWidth: WebOSPx.px(6)
+        implicitHeight: WebOSPx.px(6)
 
         radius: width / 2
         color: control.pressed ? "#28282a" : "#bdbebf"

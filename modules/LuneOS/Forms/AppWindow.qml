@@ -58,10 +58,8 @@ WebOSWindow {
     // used without the gesture area
     property bool showBack: false
 
-    // The settings apps' header height, less of it where the screen has
-    // little to spare - a phone's width, or the Q25's square
-    property real headerHeight: (height < Units.gu(70) || width < Units.gu(50)) ? Units.gu(7.5)
-                                                                             : Units.gu(10)
+    // The height of webOS's toolbars
+    property real headerHeight: WebOSPx.px(54)
 
     readonly property alias pageStack: stack
     readonly property alias header: header

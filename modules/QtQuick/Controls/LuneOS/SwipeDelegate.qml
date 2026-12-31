@@ -50,12 +50,12 @@ T.SwipeDelegate {
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 12
-    spacing: 12
+    padding: WebOSPx.px(10)
+    spacing: WebOSPx.px(10)
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(18)
+    font.weight: Font.Normal
 
     readonly property string _confirmText: LuneOSSwipeDelegate.confirmText
     onClicked: {
@@ -70,13 +70,14 @@ T.SwipeDelegate {
     //      be functional (through SwipeDelegate.onClicked for instance)
     swipe.behind: Rectangle {
         width: control.width; height: control.height
-        radius: 4
+        radius: WebOSPx.px(5)
         color: "#be0003"
         opacity: control.swipe.complete ? 1.0 : 0.3
 
-        BorderImage {
+        ArtBorderImage {
             source: (control.down && control.swipe.complete) ? "images/button-down.png" : "images/button-up.png"
-            border.left: 19; border.right: 19
+            border.left: 6; border.top: 6
+            border.right: 6; border.bottom: 6
             anchors.fill: parent
         }
         Text {
@@ -97,7 +98,7 @@ T.SwipeDelegate {
 
         text: control.text
         font: control.font
-        color: control.enabled ? "#26282a" : "#bdbebf"
+        color: control.enabled ? "#333333" : "#828282"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignLeft

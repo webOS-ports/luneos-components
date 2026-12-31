@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
 T.ScrollIndicator {
     id: control
@@ -47,14 +47,14 @@ T.ScrollIndicator {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    padding: 2
+    padding: WebOSPx.px(2)
 
     //! [contentItem]
     contentItem: Rectangle {
         id: indicator
 
-        implicitWidth: 2
-        implicitHeight: 2
+        implicitWidth: WebOSPx.px(2)
+        implicitHeight: WebOSPx.px(2)
 
         color: "#bdbebf"
         visible: control.size < 1.0

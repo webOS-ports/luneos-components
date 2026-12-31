@@ -37,14 +37,14 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
 T.Label {
     id: control
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
+    font.pixelSize: WebOSPx.px(18)
 
-    color: "#26282a"
+    color: "#333333"
     linkColor: "#45a7d7" // TODO
 }

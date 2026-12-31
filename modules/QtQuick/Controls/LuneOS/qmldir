@@ -4,6 +4,8 @@ classname QtQuickControls2LuneOSStylePlugin
 depends QtQuick.Controls 2.0
 import QtQuick.Controls.Basic auto
 
+singleton WebOSPx 2.0 WebOSPx.qml
+ArtBorderImage 2.0 ArtBorderImage.qml
 internal SwitchIndicatorLuneOS SwitchIndicatorLuneOS.qml
 internal CheckIndicatorLuneOS CheckIndicatorLuneOS.qml
 internal RadioIndicatorLuneOS RadioIndicatorLuneOS.qml

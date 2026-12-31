@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
 T.GroupBox {
     id: control
@@ -50,12 +50,51 @@ T.GroupBox {
     contentWidth: contentItem.implicitWidth || (contentChildren.length === 1 ? contentChildren[0].implicitWidth : 0)
     contentHeight: contentItem.implicitHeight || (contentChildren.length === 1 ? contentChildren[0].implicitHeight : 0)
 
-    spacing: 6
-    padding: 12
-    topPadding: padding + (label && label.implicitWidth > 0 ? label.implicitHeight + spacing : 0)
+    readonly property bool _titled: control.title.length > 0
+
+    /*
+     * Enyo's RowGroup, from Onyx's Group.css and Item.css: a 28px title bar,
+     * and rows whose content starts 12px in from the edge line. The rows
+     * bring their own height, 10px above and below what is in them, so the
+     * group leaves only its edge around them. Loose content (a button, a
+     * picture) at either end brings none and is given some.
+     */
+    readonly property bool _rowFirst: _endsInRow(contentItem, false, 0) === true
+    readonly property bool _rowLast: _endsInRow(contentItem, true, 0) === true
+    // What a row's rule and highlight reach out by, up to the edge line
+    readonly property real groupRowInset: leftPadding - WebOSPx.px(2)
+
+    // Whether the first (or last) thing shown in the group is a row, which
+    // LuneOS.Forms' rows and the delegates say of themselves. Looks through
+    // what lays them out; undefined when there is nothing to see. Asks no
+    // sizes: those can depend on the answer.
+    function _endsInRow(item, last, depth) {
+        var n = item ? item.children.length : 0;
+        for (var i = 0; i < n; ++i) {
+            var child = item.children[last ? n - 1 - i : i];
+            if (!child.visible)
+                continue;
+            if (child.isFormRow !== undefined)
+                return child.isFormRow;
+            // Rules are drawn between rows; a Repeater is not drawn at all
+            if (child.isRule || child instanceof Repeater)
+                continue;
+            if (child.children.length === 0 || depth >= 5)
+                return false;
+            var inside = _endsInRow(child, last, depth + 1);
+            if (inside !== undefined)
+                return inside;
+        }
+        return undefined;
+    }
+
+    spacing: 0
+    padding: WebOSPx.px(12)
+    topPadding: WebOSPx.px((_titled ? 26 : 0) + (_rowFirst ? 2 : _titled ? 10 : 8))
+    bottomPadding: WebOSPx.px(_rowLast ? 2 : 8)
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
+    font.pixelSize: WebOSPx.px(14)
     font.weight: Font.Normal
 
     //! [contentItem]
@@ -64,9 +103,11 @@ T.GroupBox {
 
     //! [label]
     label: Text {
-        y: 4
         x: control.leftPadding
         width: control.availableWidth
+        // No height without a title: the template adds the label's to the group
+        height: control._titled ? WebOSPx.px(30) : 0
+        visible: control._titled
 
         text: control.title
         font.family: control.font.family
@@ -84,39 +125,10 @@ T.GroupBox {
     //! [label]
 
     //! [background]
-    // An Item around the Column: a Column's implicit height is the height it
-    // was last drawn at, which the group read back as its own minimum, so it
-    // could grow but never shrink back when a row was hidden
-    background: Item {
-        id: groupBoxBg
-
-        // group-labeled-bottom.png starts with the seam that sits under the
-        // title bar, so on its own it left an untitled group with a butchered
-        // top edge. webOS ships a rounded box for that case; use it.
-        readonly property bool titled: control.title.length > 0
-
-        Column {
-            anchors.fill: parent
-
-            BorderImage {
-                id: groupBoxTitleBg
-                visible: groupBoxBg.titled
-                source: "images/group-labeled-top.png"
-                width: parent.width; height: control.topPadding - control.padding
-                border.left: 12; border.top: 12
-                border.right: 12; border.bottom: 0
-            }
-            BorderImage {
-                id: groupBoxContentBg
-                source: groupBoxBg.titled ? "images/group-labeled-bottom.png"
-                                          : "images/group-unlabeled.png"
-                width: parent.width
-                height: groupBoxBg.titled ? parent.height - control.topPadding + control.padding
-                                          : parent.height
-                border.left: 12; border.top: groupBoxBg.titled ? 9 : 12
-                border.right: 12; border.bottom: 12
-            }
-        }
+    background: ArtBorderImage {
+        source: control._titled ? "images/group-labeled.png" : "images/group-unlabeled.png"
+        border.left: 21; border.right: 21; border.bottom: 21
+        border.top: control._titled ? 54 : 21
     }
     //! [background]
 }

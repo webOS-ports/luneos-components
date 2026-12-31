@@ -35,7 +35,7 @@ T.DialogButtonBox {
                              implicitContentHeight + topPadding + bottomPadding)
 
     spacing: Units.gu(1)
-    padding: 25
+    padding: WebOSPx.px(20)
     topPadding: Units.gu(1)
     alignment: count === 1 ? Qt.AlignRight : undefined
 

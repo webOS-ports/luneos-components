@@ -36,96 +36,52 @@
 
 import QtQuick 2.12
 
-import LunaNext.Common 0.1
+import QtQuick.Controls.LuneOS 2.0
 
+/*
+ * Enyo's ToggleButton, from Onyx's ToggleButton.css: 30px high, the caption in
+ * at least 36px between an 8px end and the 30px that hold the knob, 14px bold
+ * white capitals. The disabled one has art of its own rather than fading.
+ */
 Item {
-    implicitWidth: Units.gu(3.2)+Math.max(Math.max(onLabelText.contentWidth+7,Units.gu(3.2)),
-                                          Math.max(offLabelText.contentWidth+7,Units.gu(3.2)))
-    implicitHeight: Math.max(Units.gu(3.2), Math.max(onLabelText.implicitHeight,offLabelText.implicitHeight) + 14)
+    id: indicator
 
     property Item control
     property string onLabel: ""
     property string offLabel: ""
-    opacity: control.enabled ? 1 : 0.3
 
-    Item {
+    readonly property bool _on: !!control && control.checked
+
+    // As wide as the wider caption, so it does not change size when toggled
+    implicitWidth: WebOSPx.px(8 + 30) + Math.max(WebOSPx.px(36), Math.ceil(Math.max(onWidth.advanceWidth, offWidth.advanceWidth)) + WebOSPx.px(6))
+    implicitHeight: WebOSPx.px(30)
+
+    TextMetrics { id: onWidth; font: caption.font; text: indicator.onLabel.toUpperCase() }
+    TextMetrics { id: offWidth; font: caption.font; text: indicator.offLabel.toUpperCase() }
+
+    ArtBorderImage {
         anchors.fill: parent
-        opacity: control.checked ? 1 : 0
-
-        BorderImage {
-            id: indicatorOnLeft
-            source: "images/toggle-button-on-left.png"
-            height: parent.height
-            width: parent.width - indicatorOnRight.width
-            x: 0; y: 0
-            border.left: 7; border.top: 7
-            border.right: 0; border.bottom: 7
-
-            Text {
-                id: onLabelText
-                text: onLabel
-                font.capitalization: Font.AllUppercase
-
-                color: "white"
-                font.family: "Prelude"
-                font.pixelSize: FontUtils.sizeToPixels("small")
-                font.weight: Font.Bold
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-
-                anchors.fill: parent
-                anchors.topMargin: 2
-                anchors.leftMargin: 7
-            }
-        }
-        BorderImage {
-            id: indicatorOnRight
-            source: "images/toggle-button-on-right.png"
-            height: parent.height
-            width: height
-            x: indicatorOnLeft.width; y: 0
-            border.left: 0; border.top: 7
-            border.right: 7; border.bottom: 7
-        }
+        source: "images/toggle-" + (indicator._on ? "on" : "off") + (indicator.enabled ? "" : "-disabled") + ".png"
+        border.left: indicator._on ? 12 : 45
+        border.right: indicator._on ? 45 : 12
     }
-    Item {
-        anchors.fill: parent
-        opacity: control.checked ? 0 : 1
 
-        BorderImage {
-            id: indicatorOffLeft
-            source: "images/toggle-button-off-left.png"
-            height: parent.height
-            width: height
-            x: 0; y: 0
-            border.left: 7; border.top: 7
-            border.right: 0; border.bottom: 7
-        }
-        BorderImage {
-            id: indicatorOffRight
-            source: "images/toggle-button-off-right.png"
-            height: parent.height
-            width: parent.width - indicatorOffLeft.width
-            x: indicatorOffLeft.width; y: 0
-            border.left: 0; border.top: 7
-            border.right: 7; border.bottom: 7
+    Text {
+        id: caption
+        // Centred between the end and the knob, Onyx's padding leaning it
+        // 1px away from the knob
+        x: indicator._on ? WebOSPx.px(8 - 1) : WebOSPx.px(30 + 1)
+        width: parent.width - WebOSPx.px(38)
+        height: parent.height
 
-            Text {
-                id: offLabelText
-                text: offLabel
-                font.capitalization: Font.AllUppercase
-
-                color: "white"
-                font.family: "Prelude"
-                font.pixelSize: FontUtils.sizeToPixels("small")
-                font.weight: Font.Bold
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-
-                anchors.fill: parent
-                anchors.topMargin: 2
-                anchors.rightMargin: 7
-            }
-        }
+        text: indicator._on ? indicator.onLabel : indicator.offLabel
+        color: "white"
+        opacity: indicator.enabled ? 1 : 0.5
+        font.family: "Prelude"
+        font.pixelSize: WebOSPx.px(14)
+        font.bold: true
+        font.capitalization: Font.AllUppercase
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
     }
 }

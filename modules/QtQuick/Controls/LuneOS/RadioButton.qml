@@ -45,12 +45,13 @@ T.RadioButton {
     id: control
 
     implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
-    implicitHeight: contentItem.implicitHeight + topPadding + bottomPadding
+    implicitHeight: Math.max(contentItem.implicitHeight, indicator && indicator.visible ? indicator.height : 0,
+                             _useCollapsedLayout ? WebOSPx.px(37) - topPadding - bottomPadding : 0) + topPadding + bottomPadding
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
-    spacing: 6
-    opacity: enabled ? 1 : 0.2
+    padding: WebOSPx.px(6)
+    spacing: WebOSPx.px(8)
+    opacity: enabled ? 1 : 0.4
 
     readonly property bool _useCollapsedLayout: LuneOSRadioButton.useCollapsedLayout
     readonly property bool _isFirst: _useCollapsedLayout && Positioner.isFirstItem
@@ -58,8 +59,8 @@ T.RadioButton {
     readonly property bool _isSingle: _isFirst && _isLast
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(16)
+    font.weight: Font.Normal
 
     //! [indicator]
     indicator: RadioIndicatorLuneOS {
@@ -83,7 +84,7 @@ T.RadioButton {
         // expanded layout keeps its dark label on the page background.
         color: (_useCollapsedLayout && (control.checked || control.down))
                     ? "#ffffff"
-                    : control.down ? "#26282a" : "#353637"
+                    : "#333333"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignHCenter
@@ -92,15 +93,16 @@ T.RadioButton {
     //! [contentItem]
 
     //! [background]
-    background: BorderImage {
+    background: ArtBorderImage {
+        implicitHeight: WebOSPx.px(37)
         property string _positionButton: _isSingle ? "single" :
                                             _isFirst ? "first" :
                                                _isLast ? "last" : "middle"
         property string _pressed: (control.pressed || control.checked) ? "-pressed" : ""
         source: _useCollapsedLayout ? "images/radiobutton-"+_positionButton+_pressed+".png" : ""
         width: control.width; height: control.height
-        border.left: 5; border.top: 5
-        border.right: 5; border.bottom: 5
+        border.left: 9; border.top: 9
+        border.right: 9; border.bottom: 9
         visible: _useCollapsedLayout
     }
     //! [background]

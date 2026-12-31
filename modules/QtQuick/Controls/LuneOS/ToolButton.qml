@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+
 T.ToolButton {
     id: control
 
@@ -44,44 +46,53 @@ T.ToolButton {
     implicitHeight: contentItem.implicitHeight + topPadding + bottomPadding
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
+    // Onyx's ToolButton.css
+    padding: WebOSPx.px(8)
+    leftPadding: WebOSPx.px(12)
+    rightPadding: WebOSPx.px(12)
+    opacity: enabled ? 1 : 0.4
 
-    Component {
-        id: textButton
+    font.family: "Prelude"
+    font.pixelSize: WebOSPx.px(16)
+
+    //! [contentItem]
+    // Not a Loader: sized to nothing before it had loaded, it left the
+    // button without its caption
+    contentItem: Item {
+        readonly property bool _iconOnly: control.display === T.AbstractButton.IconOnly
+        implicitWidth: _iconOnly ? icon.width : caption.implicitWidth
+        implicitHeight: _iconOnly ? icon.height : WebOSPx.px(20)
+
         Text {
+            id: caption
+            visible: !parent._iconOnly
+            anchors.fill: parent
             text: control.text
             font: control.font
-            color: "white"
+            color: "#f2f2f2"
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
-    }
-    Component {
-        id: iconButton
         Image {
+            id: icon
+            visible: parent._iconOnly
+            anchors.centerIn: parent
             fillMode: Image.Pad
             width: control.icon.width
             height: control.icon.height
-            horizontalAlignment: Image.AlignHCenter
-            verticalAlignment: Image.AlignVCenter
-            source: control.icon.source
+            source: visible ? control.icon.source : ""
         }
-    }
-
-    //! [contentItem]
-    contentItem: Loader {
-        sourceComponent: control.display === T.AbstractButton.IconOnly ? iconButton : textButton
     }
     //! [contentItem]
 
     //! [background]
-    background: BorderImage {
+    background: ArtBorderImage {
         width: control.width
         height: control.height
         source: (control.pressed || control.checked) ? "images/button-down.png" : "images/button-toolbar.png"
-        border.left: 2; border.top: 2
-        border.right: 2; border.bottom: 2
+        border.left: 6; border.top: 6
+        border.right: 6; border.bottom: 6
     }
     //! [background]
 }

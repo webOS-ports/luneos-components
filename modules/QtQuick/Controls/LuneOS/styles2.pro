@@ -4,6 +4,7 @@ SUBDIRS += plugin
 
 QML_FILES = \
     ApplicationWindow.qml \
+    ArtBorderImage.qml \
     BusyIndicator.qml \
     Button.qml \
     CheckBox.qml \
@@ -48,7 +49,8 @@ QML_FILES = \
     ToolBar.qml \
     ToolButton.qml \
     ToolTip.qml \
-    Tumbler.qml
+    Tumbler.qml \
+    WebOSPx.qml
 
 JS_FILES =
 QMLDIR_FILE = qmldir

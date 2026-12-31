@@ -49,15 +49,15 @@ T.Button {
                              contentItem.implicitHeight + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: Units.gu(0.8)
-    // In grid units: a few pixels are next to nothing on a dense screen, and a
-    // text wider than the button's usual width then touches both edges.
-    leftPadding: padding + Units.gu(0.2)
-    rightPadding: padding + Units.gu(0.2)
+    // Onyx's Button.css: a 4px frame, then 4px above and below the caption and
+    // 8px either side of it; 16px type, 36px high in all
+    padding: WebOSPx.px(8)
+    leftPadding: padding + WebOSPx.px(4)
+    rightPadding: padding + WebOSPx.px(4)
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: WebOSPx.px(16)
+    font.weight: Font.Normal
 
     readonly property color _mainColor: LuneOSButton.mainColor
     readonly property color _textColor: LuneOSButton.textColor
@@ -95,16 +95,17 @@ T.Button {
     //! [background]
     background:
         Rectangle {
-            implicitWidth: Units.gu(12)
-            implicitHeight: Units.gu(4)
-            radius: 4
+            implicitWidth: WebOSPx.px(120)
+            implicitHeight: WebOSPx.px(36)
+            radius: WebOSPx.px(5)
             opacity: enabled ? 1 : 0.4
             visible: !control.flat || control.down || control.checked || control.highlighted
             color: control._mainColor
 
-            BorderImage {
+            ArtBorderImage {
                 source: control.down ? "images/button-down.png" : "images/button-up.png"
-                border.left: 19; border.right: 19
+                border.left: 6; border.top: 6
+                border.right: 6; border.bottom: 6
 
                 anchors.fill: parent
             }

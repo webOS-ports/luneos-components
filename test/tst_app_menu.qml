@@ -142,15 +142,15 @@ Item {
             mouseRelease(item, item.width / 2, item.height / 2);
         }
 
-        function test_plainMenuUnchanged() {
+        function test_plainMenu() {
             plainMenu.popup(0, 0);
             tryCompare(plainMenu, "opened", true);
-            compare(plainMenu.leftPadding, 20);
-            compare(plainMenu.topPadding, 10);
+            compare(plainMenu.leftPadding, WebOSPx.px(13));
+            compare(plainMenu.topPadding, WebOSPx.px(8));
             var item = plainMenu.itemAt(0);
-            compare(item.height, 40);
+            compare(item.height, WebOSPx.px(42));
             compare(item.opacity, 1);
-            compare(item.contentItem.color, Qt.color("#26282a"));
+            compare(item.contentItem.color, Qt.color("#333333"));
             verify(!dividerOf(item).visible);
         }
     }

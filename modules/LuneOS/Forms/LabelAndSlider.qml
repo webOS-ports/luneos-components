@@ -34,6 +34,9 @@ import LuneOS.Forms 1.0
 Item {
     id: labelAndSlider
 
+    // A row of a group: brings its own room above and below (see GroupBox)
+    readonly property bool isFormRow: true
+
     property alias label: labelName.text
     property alias value: slider.value
     property alias pressed: slider.pressed
@@ -59,14 +62,16 @@ Item {
     // As wide as what it sits in, like LabelAndSwitch: a Column (FormGroup's)
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
-    height: labelName.height + slider.height + Units.gu(1)
-    implicitHeight: labelName.height + slider.height + Units.gu(1)
+    height: implicitHeight
+    // An Item's 10px above and below, around the label and the slider's 52px
+    implicitHeight: WebOSPx.px(20) + labelName.height + slider.implicitHeight
 
     Label {
         id: labelName
         anchors.left: parent.left
         anchors.top: parent.top
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        anchors.topMargin: WebOSPx.px(10)
+        font.pixelSize: WebOSPx.px(18)
     }
 
     Label {
@@ -75,7 +80,7 @@ Item {
         visible: labelAndSlider.format !== null
         text: labelAndSlider.format ? labelAndSlider.format(slider.value) : ""
         color: Colors.secondaryText
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: WebOSPx.px(18)
     }
 
     Slider {
@@ -83,7 +88,6 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: labelName.bottom
-        anchors.topMargin: Units.gu(0.5)
 
         from: 0
         to: 100
