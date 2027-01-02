@@ -75,13 +75,67 @@ Pane {
         }
     }
 
-    // The room between the Back key and the action, and where the icon and
-    // title start in it: centred in the header if they fit there
-    readonly property real _left: backButton.x + backButton.width + Units.enyoPx(10)
-    readonly property real _right: width - (actionLoader.width > 0 ? actionLoader.width + Units.enyoPx(25) : Units.enyoPx(10))
+    /*
+     * Where the panel has a cutout over the header (a notch), as spans of the
+     * header's width, with a little air either side. The cutouts are the
+     * screen's, and the window is taken to fill it, as a card does.
+     */
+    readonly property var _notches: {
+        var cutouts = Settings.displayCutouts || [];
+        if (cutouts.length === 0 || root.width <= 0)
+            return [];
+        // read, so that a header that moves looks again
+        var moved = root.x + root.y + root.height + (root.parent ? root.parent.x + root.parent.y : 0);
+        var origin = root.mapToItem(null, 0, 0);
+        var air = Units.enyoPx(6);
+        var spans = [];
+        for (var i = 0; i < cutouts.length; ++i) {
+            var c = cutouts[i];
+            if (c.y < origin.y + root.height && c.y + c.height > origin.y
+                    && c.x < origin.x + root.width && c.x + c.width > origin.x)
+                spans.push({ from: c.x - origin.x - air, to: c.x + c.width - origin.x + air });
+        }
+        return spans;
+    }
+
+    // The room between the Back key and the action, and of that the larger
+    // side of a notch
+    readonly property var _room: {
+        var left = backButton.x + backButton.width + Units.enyoPx(10);
+        var right = width - (actionLoader.width > 0 ? actionLoader.width + Units.enyoPx(25) : Units.enyoPx(10));
+        var beside = false;
+        for (var i = 0; i < _notches.length; ++i) {
+            var n = _notches[i];
+            if (n.to <= left || n.from >= right)
+                continue;
+            beside = true;
+            if (n.from - left >= right - n.to)
+                right = Math.max(left, n.from);
+            else
+                left = Math.min(right, n.to);
+        }
+        return { left: left, right: right, beside: beside };
+    }
+    readonly property real _left: _room.left
+    readonly property real _right: _room.right
+    // Beside a notch there can be too little room for the icon and the whole
+    // title, even at its smallest: the icon goes, as it does for a Back key
+    readonly property bool _iconCrowdedOut: _room.beside
+            && _right - _left < Math.min(Units.enyoPx(48), height) + Units.enyoPx(10) + Math.ceil(smallTitleMetrics.advanceWidth) + 2
     readonly property real _iconRoom: iconImage.visible ? iconImage.width + Units.enyoPx(10) : 0
     readonly property real _contentWidth: Math.min(_iconRoom + Math.ceil(titleMetrics.advanceWidth) + 2, _right - _left)
-    readonly property real _contentX: Math.max(_left, Math.min((width - _contentWidth) / 2, _right - _contentWidth))
+    // The icon and title start centred in the header if they fit there, and
+    // beside a notch in the middle of the room that is left
+    readonly property real _contentX: _room.beside
+            ? _left + (_right - _left - _contentWidth) / 2
+            : Math.max(_left, Math.min((width - _contentWidth) / 2, _right - _contentWidth))
+
+    TextMetrics {
+        id: smallTitleMetrics
+        font.family: "Prelude"
+        font.pixelSize: FontUtils.sizeToPixels("14px")
+        text: root.title
+    }
 
     TextMetrics {
         id: titleMetrics
@@ -114,7 +168,7 @@ Pane {
         width: visible ? height : 0
         // In a compact header the icon gives way to the Back key: the title
         // is what says where you are
-        visible: root.icon.toString() !== "" && !(root.compact && root.showBack)
+        visible: root.icon.toString() !== "" && !(root.compact && root.showBack) && !root._iconCrowdedOut
 
         source: root.icon
         fillMode: Image.PreserveAspectFit

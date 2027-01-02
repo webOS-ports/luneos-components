@@ -58,8 +58,19 @@ WebOSWindow {
     // used without the gesture area
     property bool showBack: false
 
-    // The height of webOS's toolbars
-    property real headerHeight: Units.enyoPx(54)
+    // The height of webOS's toolbars, and more where the panel has a cutout
+    // at its top edge (a notch): the page starts under it, not behind it
+    property real headerHeight: Math.max(Units.enyoPx(54), _notchBottom)
+    readonly property real _notchBottom: {
+        var cutouts = Settings.displayCutouts || [];
+        var bottom = 0;
+        for (var i = 0; i < cutouts.length; ++i) {
+            var c = cutouts[i];
+            if (c.y <= 0 && c.x < appWindow.width && c.x + c.width > 0)
+                bottom = Math.max(bottom, c.y + c.height);
+        }
+        return bottom;
+    }
 
     readonly property alias pageStack: stack
     readonly property alias header: header
