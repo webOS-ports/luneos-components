@@ -44,6 +44,12 @@ import LunaNext.Common 0.1
 T.RadioButton {
     id: control
 
+    // Reached with Tab, not taken by a press. A press that took the focus
+    // from a text field closed the on-screen keyboard; a popup then moved
+    // back to the middle of the window, out from under the finger, and the
+    // tap was lost.
+    focusPolicy: Qt.TabFocus
+
     implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
     implicitHeight: Math.max(contentItem.implicitHeight, indicator && indicator.visible ? indicator.height : 0,
                              _useCollapsedLayout ? Units.enyoPx(37) - topPadding - bottomPadding : 0) + topPadding + bottomPadding

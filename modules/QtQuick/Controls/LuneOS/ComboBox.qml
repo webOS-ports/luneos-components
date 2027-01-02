@@ -45,6 +45,12 @@ import LunaNext.Common 0.1
 T.ComboBox {
     id: control
 
+    // Reached with Tab, not taken by a press. A press that took the focus
+    // from a text field closed the on-screen keyboard; a popup then moved
+    // back to the middle of the window, out from under the finger, and the
+    // tap was lost.
+    focusPolicy: Qt.TabFocus
+
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
                             contentItem.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
