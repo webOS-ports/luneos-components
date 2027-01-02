@@ -18,6 +18,12 @@ gtest, for the module's C++:
   are `x y w h` rects; one with a field that is no number, without four
   fields or without area is dropped and the others kept. Corner radii are one
   value or four, negative ones 0, and dropped when one of them is no number.
+- `test_fileutils.cpp`: what `FileUtils` says of a file. `exists` and `read`
+  take a path or a `file://` URL. `read` gives a file's text as UTF-8, and
+  `""` for one that is not there, a directory, a device (`/dev/zero`), a pipe (without waiting on it, and whatever waits in it), a file
+  without read permission (not checked as root) and one larger than
+  `maxReadSize`; one of exactly that size is read, and so is a `/proc` file,
+  whose size reads as 0.
 
 `tests.pro` builds `lunanext-common-tests`; it is not part of the module's
 build. It needs googletest. On the build host, run the x86-64 build with its

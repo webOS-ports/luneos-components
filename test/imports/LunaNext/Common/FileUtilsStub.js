@@ -21,3 +21,18 @@ function exists(file) {
     console.log("FileUtils stub: exists always return true");
     return true;
 }
+
+// As the real read(): the text of a file, "" if there is none. It goes through
+// XMLHttpRequest, which only reads files with QML_XHR_ALLOW_FILE_READ=1 in the
+// environment (test/run-tests.sh sets it); without it everything reads as "".
+function read(file) {
+    var url = file.indexOf("file://") === 0 ? file : "file://" + file;
+    var request = new XMLHttpRequest();
+    try {
+        request.open("GET", url, false);
+        request.send();
+        return request.responseText || "";
+    } catch (e) {
+        return "";
+    }
+}
