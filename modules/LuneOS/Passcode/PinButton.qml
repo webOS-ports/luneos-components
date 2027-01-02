@@ -46,7 +46,7 @@ Item {
         anchors.centerIn: parent
         color: "#FFF";
         font.bold: true;
-        font.pixelSize: Units.gu(30/10)
+        font.pixelSize: FontUtils.sizeToPixels("24pt") // webOS: 30
         font.family: "Prelude"
         font.capitalization: Font.AllUppercase
     }
