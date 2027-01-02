@@ -16,11 +16,13 @@
 
 import QtQuick 2.9
 import QtQuick.Controls 2.2
+import QtQuick.Window 2.2
 // Drawn by the LuneOS style even in an app that runs with Qt's default
 // style (Phone does): these are the platform's rows, not the app's
 import QtQuick.Controls.LuneOS 2.0
 // Units & font sizes
 import LunaNext.Common 0.1
+import LuneOS.Components 1.0
 
 /*
  * The scrolling body of a settings page: everything declared inside lands in
@@ -32,6 +34,9 @@ import LunaNext.Common 0.1
  * and on a tablet: on a phone the cap is wider than the screen, so the column
  * simply fills it, while on a tablet the rows stay a comfortable line length
  * instead of stretching a switch a foot away from its label.
+ *
+ * While the on-screen keyboard is up the page can be scrolled until its end
+ * is above it, and the field being typed in is brought into view.
  */
 Flickable {
     id: pageContent
@@ -51,6 +56,41 @@ Flickable {
     contentHeight: contentColumn.y + contentColumn.height
     flickableDirection: Flickable.AutoFlickIfNeeded
     clip: true
+
+    // The room the keyboard takes, which the page can be scrolled clear of
+    bottomMargin: _keyboard.height
+    property KeyboardInset _keyboard: KeyboardInset { item: pageContent }
+
+    // The field being typed in, when it is one of this page's
+    readonly property Item _focusedField: {
+        var field = Window.activeFocusItem;
+        if (!field || field.cursorRectangle === undefined)
+            return null;
+        for (var p = field.parent; p; p = p.parent) {
+            if (p === contentColumn)
+                return field;
+        }
+        return null;
+    }
+    on_FocusedFieldChanged: Qt.callLater(_showFocusedField)
+    onBottomMarginChanged: Qt.callLater(_showFocusedField)
+
+    function _showFocusedField() {
+        if (!_focusedField || bottomMargin <= 0)
+            return;
+        var room = height - bottomMargin;
+        var area = Qt.rect(0, 0, _focusedField.width, _focusedField.height);
+        // Of a text taller than the room there is, the line with the cursor
+        if (area.height > room)
+            area = _focusedField.cursorRectangle;
+        var top = _focusedField.mapToItem(contentItem, area.x, area.y).y;
+        var bottom = top + area.height;
+        var gap = Math.max(0, Math.min(Units.gu(1), (room - area.height) / 2));
+        if (bottom + gap > contentY + room)
+            contentY = bottom + gap - room;
+        else if (top - gap < contentY)
+            contentY = Math.max(0, top - gap);
+    }
 
     Column {
         id: contentColumn
