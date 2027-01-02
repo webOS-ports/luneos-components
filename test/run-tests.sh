@@ -46,6 +46,16 @@ if ! ls "$MODULES"/LuneOS/Components/libLuneOSComponents.so >/dev/null 2>&1; the
     exit 1
 fi
 
+# A plugin built before its sources last changed fails tests for what it lacks
+# and not for what they test: without ProcessInfo, tst_progress_dashboard
+# fails twice with "ProcessInfo is not defined".
+stale=$(find "$MODULES"/LuneOS/Components/plugin \( -name '*.cpp' -o -name '*.h' -o -name '*.pro' \) \
+    -newer "$MODULES"/LuneOS/Components/libLuneOSComponents.so 2>/dev/null | head -1)
+if [ -n "$stale" ]; then
+    echo "libLuneOSComponents.so in $MODULES is older than $stale; run make again first" >&2
+    exit 1
+fi
+
 export QT_QUICK_CONTROLS_STYLE=QtQuick.Controls.LuneOS
 export QML_XHR_ALLOW_FILE_READ=1
 
