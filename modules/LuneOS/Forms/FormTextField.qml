@@ -51,13 +51,15 @@ TextField {
 
     color: Colors.text
     leftPadding: Units.gu(1)
+    topPadding: Units.gu(0.8)
+    bottomPadding: Units.gu(0.8)
     rightPadding: revealToggle.visible ? revealToggle.width + Units.gu(2) : Units.gu(1)
 
     background: Rectangle {
         color: field.enabled ? Colors.fieldBackground : Colors.fieldDisabledBackground
         radius: Units.gu(0.6)
         border.color: field.acceptable ? Colors.fieldBorder : Colors.error
-        border.width: 1
+        border.width: Units.enyoPx(1)
     }
 
     PasswordRevealToggle {

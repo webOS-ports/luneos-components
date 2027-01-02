@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import LunaNext.Common 0.1
+
 T.ScrollBar {
     id: control
 
@@ -45,14 +47,14 @@ T.ScrollBar {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    padding: 2
+    padding: Units.enyoPx(2)
 
     //! [contentItem]
     contentItem: Rectangle {
         id: handle
 
-        implicitWidth: 6
-        implicitHeight: 6
+        implicitWidth: Units.enyoPx(6)
+        implicitHeight: Units.enyoPx(6)
 
         radius: width / 2
         color: control.pressed ? "#28282a" : "#bdbebf"

@@ -35,7 +35,7 @@
 ****************************************************************************/
 
 import QtQuick 2.12
-import QtQuick.Templates 2.4 as T
+import QtQuick.Templates 2.12 as T
 
 import QtQuick.Controls.LuneOS 2.0
 import LunaNext.Common 0.1
@@ -43,16 +43,25 @@ import LunaNext.Common 0.1
 T.ItemDelegate {
     id: control
 
-    implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+    // Not the side paddings: those depend on the group, whose width asks for this
+    implicitWidth: contentItem.implicitWidth + 2 * padding
     implicitHeight:contentItem.implicitHeight + topPadding + bottomPadding
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 12
-    spacing: 12
+    // Onyx's Item.css. In a group the group has already padded the sides, and
+    // the highlight reaches back out to its edges.
+    readonly property bool isFormRow: true
+    readonly property real _groupInset: GroupRows.inset(control)
+    padding: Units.enyoPx(10)
+    leftPadding: _groupInset > 0 ? 0 : padding
+    rightPadding: leftPadding
+    leftInset: -_groupInset
+    rightInset: -_groupInset
+    spacing: Units.enyoPx(10)
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: FontUtils.sizeToPixels("18px")
+    font.weight: Font.Normal
 
     //! [contentItem]
     contentItem: Text {
@@ -61,7 +70,7 @@ T.ItemDelegate {
 
         text: control.text
         font: control.font
-        color: control.enabled ? "#333333" : "#646464"
+        color: control.enabled ? "#333333" : "#828282"
         elide: Text.ElideRight
         visible: control.text.length>0
         horizontalAlignment: Text.AlignLeft
@@ -72,7 +81,7 @@ T.ItemDelegate {
     //! [background]
     indicator: Image {
         source: "images/checkmark.png"
-        height: control.implicitHeight/2
+        height: Units.enyoPx(25)
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         fillMode: Image.PreserveAspectFit
@@ -84,8 +93,12 @@ T.ItemDelegate {
     // No size of its own: the control then resizes its background to cover
     // the whole delegate. Bound to implicitHeight, it covered only the text's
     // height, so a row given a taller height highlighted just its top part.
-    background: Image {
-            source: "images/item-highlight.png"
+    // .enyo-held's gradient
+    background: Rectangle {
+            gradient: Gradient {
+                GradientStop { position: 0; color: Qt.rgba(218 / 255, 235 / 255, 251 / 255, 0.4) }
+                GradientStop { position: 1; color: Qt.rgba(197 / 255, 224 / 255, 249 / 255, 0.4) }
+            }
             visible: control.down || control.highlighted || control.visualFocus
     }
     //! [background]

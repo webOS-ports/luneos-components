@@ -107,6 +107,36 @@ TEST_F(UnitsTest, smallSizesAreWholeMultiplesAboveAScaleOfOne)
     EXPECT_EQ(units.dp(4), 8);
 }
 
+TEST_F(UnitsTest, anEnyoPixelIsATenthOfAGridUnit)
+{
+    // The TouchPad, whose pixels Enyo's stylesheets are written in
+    make("1", "10");
+    Units units;
+    EXPECT_EQ(units.enyoPx(1), 1);
+    EXPECT_EQ(units.enyoPx(54), 54);
+    make("1", "15");
+    EXPECT_EQ(units.enyoPx(54), 81);
+    EXPECT_EQ(units.enyoPx(3), 5);   // 4.5
+    EXPECT_EQ(units.enyoPx(1), 2);   // 1.5
+    make("1", "26");
+    EXPECT_EQ(units.enyoPx(30), 78);
+    // the uiScale is part of the grid unit
+    make("1.5", "10");
+    EXPECT_EQ(units.enyoPx(54), 81);
+}
+
+TEST_F(UnitsTest, anEnyoPixelOrMoreIsNeverNone)
+{
+    // A grid unit of 4.5: a 1px rule is 0.45 of a pixel
+    make("0.75", "6");
+    Units units;
+    EXPECT_EQ(units.enyoPx(1), 1);
+    EXPECT_EQ(units.enyoPx(2), 1);
+    EXPECT_EQ(units.enyoPx(10), 5);  // 4.5
+    EXPECT_EQ(units.enyoPx(0), 0);
+    EXPECT_EQ(units.enyoPx(0.5), 0);
+}
+
 TEST_F(UnitsTest, aScaleThatIsNoNumberIsNotWritten)
 {
     Units units;

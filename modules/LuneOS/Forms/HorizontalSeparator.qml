@@ -15,20 +15,34 @@
  */
 
 import QtQuick 2.9
+import QtQuick.Controls.LuneOS 2.0
 import LuneOS.Forms 1.0
+import LunaNext.Common 0.1
 
+/*
+ * The rule between two rows, a dark line over a light one: the border-bottom
+ * of one of Enyo's Items and the border-top of the next. In a group it runs
+ * from edge to edge, as theirs did.
+ */
 Item {
-    height: 1
+    id: rule
+
+    readonly property bool isRule: true   // for the style's GroupBox
+
+    readonly property real _reach: GroupRows.inset(rule)
+
+    height: 2 * Units.enyoPx(1)
     Rectangle {
-        y: 0
-        height: 1
-        width: parent.width
+        x: -rule._reach
+        height: Units.enyoPx(1)
+        width: rule.width + 2 * rule._reach
         color: Colors.ruleDark
     }
     Rectangle {
-        y: 1
-        height: 1
-        width: parent.width
+        x: -rule._reach
+        y: Units.enyoPx(1)
+        height: Units.enyoPx(1)
+        width: rule.width + 2 * rule._reach
         color: Colors.ruleLight
     }
 }

@@ -28,7 +28,7 @@ import LunaNext.Common 0.1
 import LuneOS.Forms 1.0
 
 /*
- * A page of a settings-style app: the grey gradient behind the content, an
+ * A page of a settings-style app: the flat grey behind the content, an
  * action for the header's right-hand side, and the italic explanation line
  * the legacy apps put under a page ("touch and hold for more"). Settings'
  * BasePage, which Messwerk and Remote had each copied.
@@ -47,10 +47,7 @@ Page {
     property bool explanationOnShortScreen: true
 
     background: Rectangle {
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Colors.pageGradientTop }
-            GradientStop { position: 1.0; color: Colors.pageGradientBottom }
-        }
+        color: Colors.pageBackground
     }
 
     footer: ExplanationText {

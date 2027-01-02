@@ -17,6 +17,7 @@
 import QtQuick
 import QtTest
 import LuneOS.Forms 1.0
+import LunaNext.Common 0.1
 
 /*
  * FormGroup's rules between rows, and the value-based LabelAndSelector and
@@ -90,7 +91,9 @@ Item {
             compare(r3.y, r1.y + r1.height);
             compare(r4.y, r3.y + r3.height);
             var under = separators().filter(function(s) { return s.visible && s.row === r1; })[0];
-            compare(under.y, r1.y + r1.height - 1);
+            // The rule's dark line is the row's bottom edge, its light one the
+            // next row's top: a pixel each on a TouchPad, more on a denser screen
+            compare(under.y, r1.y + r1.height - Units.enyoPx(1));
         }
 
         function test_rules_only_between_visible_rows() {
@@ -112,7 +115,7 @@ Item {
             // that is now last on screen
             compare(shown.length, 1);
             verify(shown[0].row === late, "the rule is under " + shown[0].row);
-            compare(shown[0].y, late.y + late.height - 1);
+            compare(shown[0].y, late.y + late.height - Units.enyoPx(1));
         }
 
         function test_group_shrinks_when_rows_hide() {

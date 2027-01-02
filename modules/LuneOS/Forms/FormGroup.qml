@@ -21,6 +21,7 @@ import QtQuick.Controls 2.2
 import QtQuick.Controls.LuneOS 2.0
 
 import LuneOS.Forms 1.0
+import LunaNext.Common 0.1
 
 /*
  * A titled group of rows - the style's GroupBox - that draws the rule
@@ -78,7 +79,7 @@ GroupBox {
                 }
 
                 width: rowsColumn.width
-                y: row ? row.y + row.height - 1 : 0
+                y: row ? row.y + row.height - Units.enyoPx(1) : 0
                 visible: shown && !lastShown
             }
         }

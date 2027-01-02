@@ -36,7 +36,13 @@
 
 import QtQuick 2.12
 
+import LunaNext.Common 0.1
+
 Image {
+    // Mojo's radio button; its picture, like the others, is 1.5 to a pixel
+    width: Units.enyoPx(28)
+    height: Units.enyoPx(28)
+
     property Item control
 
     source: control.checked || control.pressed ? "images/radiobutton-indicator-pressed.png" : "images/radiobutton-indicator.png"

@@ -58,10 +58,19 @@ WebOSWindow {
     // used without the gesture area
     property bool showBack: false
 
-    // The settings apps' header height, less of it where the screen has
-    // little to spare - a phone's width, or the Q25's square
-    property real headerHeight: (height < Units.gu(70) || width < Units.gu(50)) ? Units.gu(7.5)
-                                                                             : Units.gu(10)
+    // The height of webOS's toolbars, and more where the panel has a cutout
+    // at its top edge (a notch): the page starts under it, not behind it
+    property real headerHeight: Math.max(Units.enyoPx(54), _notchBottom)
+    readonly property real _notchBottom: {
+        var cutouts = Settings.displayCutouts || [];
+        var bottom = 0;
+        for (var i = 0; i < cutouts.length; ++i) {
+            var c = cutouts[i];
+            if (c.y <= 0 && c.x < appWindow.width && c.x + c.width > 0)
+                bottom = Math.max(bottom, c.y + c.height);
+        }
+        return bottom;
+    }
 
     readonly property alias pageStack: stack
     readonly property alias header: header
@@ -86,6 +95,8 @@ WebOSWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         height: appWindow.headerHeight
+        // Its shadow falls on the page, which is declared after it
+        z: 1
 
         title: stack.currentItem && stack.currentItem.title ? stack.currentItem.title : appWindow.defaultTitle
         compact: width < Units.gu(50)

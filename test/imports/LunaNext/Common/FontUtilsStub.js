@@ -74,5 +74,9 @@ function modularScale(size) {
 }
 
 function sizeToPixels(size) {
+    if (/px$/.test(size)) {
+        var px = Number(size.slice(0, -2));
+        return (isFinite(px) && px > 0 && px <= 10000) ? enyoPx(px) : 0;
+    }
     return modularScale(size) * dp(14);
 }

@@ -38,19 +38,27 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.SwitchDelegate {
     id: control
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
-                            contentItem.implicitWidth + leftPadding + rightPadding)
+                            contentItem.implicitWidth + 2 * padding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight,
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 12
-    spacing: 12
+    readonly property bool isFormRow: true
+    // In a group, the group has padded the sides
+    padding: Units.enyoPx(10)
+    leftPadding: GroupRows.inset(control) > 0 ? 0 : padding
+    rightPadding: leftPadding
+    spacing: Units.enyoPx(10)
+
+    font.family: "Prelude"
+    font.pixelSize: FontUtils.sizeToPixels("18px")
 
     readonly property string _onLabel: LuneOSSwitch.labelOn
     readonly property string _offLabel: LuneOSSwitch.labelOff
@@ -73,7 +81,7 @@ T.SwitchDelegate {
 
         text: control.text
         font: control.font
-        color: control.enabled ? "#26282a" : "#bdbebf"
+        color: control.enabled ? "#333333" : "#828282"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignLeft
@@ -83,8 +91,8 @@ T.SwitchDelegate {
 
     //! [background]
     background: Rectangle {
-        implicitWidth: 100
-        implicitHeight: 40
+        implicitWidth: Units.enyoPx(100)
+        implicitHeight: Units.enyoPx(43)
         visible: control.down || control.highlighted
         color: "#eeeeee"
     }

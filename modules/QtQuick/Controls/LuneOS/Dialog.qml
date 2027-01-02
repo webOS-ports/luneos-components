@@ -17,13 +17,14 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.12 as T
 
+import QtQuick.Controls.LuneOS 2.0
 import LunaNext.Common 0.1
 
 /*
  * Without this a Dialog fell back to the Basic style: a white box with a
  * small grey title and Basic's own buttons, sat next to LuneOS popups drawn
  * on the dialog art. It now looks like one of those popups, with the title
- * in the bold centred line the apps were already writing by hand.
+ * centred over it as Enyo's ModalDialog had it.
  *
  * Placed like the style's Popup: on the window overlay and centred, so a
  * Dialog declared inside a page is not squeezed under the page's header.
@@ -48,19 +49,19 @@ T.Dialog {
                              + (implicitHeaderHeight > 0 ? implicitHeaderHeight + spacing : 0)
                              + (implicitFooterHeight > 0 ? implicitFooterHeight + spacing : 0))
 
-    // The same 25px as the style's Popup: the width of the dialog art's frame.
-    padding: 25
-    topPadding: header && header.visible ? Units.gu(1) : 25
-    bottomPadding: footer && footer.visible ? Units.gu(1) : 25
+    // The same 20px as the style's Popup
+    padding: Units.enyoPx(20)
+    topPadding: header && header.visible ? Units.gu(1) : Units.enyoPx(20)
+    bottomPadding: footer && footer.visible ? Units.gu(1) : Units.enyoPx(20)
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: FontUtils.sizeToPixels("18px")
+    font.weight: Font.Normal
 
-    background: BorderImage {
-        source: "images/dialog-bg.png"
-        border.left: 25; border.top: 25
-        border.right: 25; border.bottom: 25
+    background: ArtBorderImage {
+        source: "images/dialog.png"
+        border.left: 36; border.top: 63
+        border.right: 36; border.bottom: 36
     }
 
     header: T.Label {
@@ -68,13 +69,13 @@ T.Dialog {
         visible: control.title !== ""
         elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
-        topPadding: 25
-        leftPadding: 25
-        rightPadding: 25
+        topPadding: Units.enyoPx(20)
+        leftPadding: Units.enyoPx(20)
+        rightPadding: Units.enyoPx(20)
         font.family: "Prelude"
-        font.pixelSize: FontUtils.sizeToPixels("18pt")
-        font.weight: Font.Bold
-        color: "#2a2929"
+        // enyo-modaldialog-title: 1rem, not bold
+        font.pixelSize: FontUtils.sizeToPixels("20px")
+        color: "#333333"
     }
 
     footer: DialogButtonBox {

@@ -36,6 +36,9 @@ import LunaNext.Common 0.1
 Item {
     id: labelAndTextField
 
+    // A row of a group: brings its own room above and below (see GroupBox)
+    readonly property bool isFormRow: true
+
     property alias label: labelName.text
     property alias text: field.text
     property alias placeholderText: field.placeholderText
@@ -58,8 +61,8 @@ Item {
     // As wide as what it sits in, like LabelAndSwitch: a Column (FormGroup's)
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
-    height: Units.gu(6)
-    implicitHeight: Units.gu(6)
+    height: implicitHeight
+    implicitHeight: Units.enyoPx(50)
 
     Label {
         id: labelName
@@ -68,7 +71,7 @@ Item {
         anchors.rightMargin: Units.gu(1)
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 
     FormTextField {
@@ -76,10 +79,10 @@ Item {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         width: labelAndTextField.fieldWidth
-        height: Units.gu(5)
+        height: Units.enyoPx(40)
 
         horizontalAlignment: Text.AlignRight
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: FontUtils.sizeToPixels("18px")
         acceptable: labelAndTextField.acceptable
 
         onTextEdited: {

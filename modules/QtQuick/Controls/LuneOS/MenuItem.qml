@@ -37,8 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import LunaNext.Common 0.1
 import QtQml.Models 2.2
+import LunaNext.Common 0.1
 
 T.MenuItem {
     id: control
@@ -68,7 +68,7 @@ T.MenuItem {
     readonly property bool _last: _index === _totalCount - 1
 
     font.family: "Prelude"
-    font.pixelSize: _appMenuStyle ? Math.round(16 * _px) : FontUtils.sizeToPixels("medium")
+    font.pixelSize: _appMenuStyle ? Math.round(16 * _px) : FontUtils.sizeToPixels("16px")
 
     topPadding: _appMenuStyle ? Math.round((_first ? 10 : 11) * _px) : undefined
     bottomPadding: _appMenuStyle ? Math.round((_last ? 10 : 12) * _px) : undefined
@@ -87,7 +87,7 @@ T.MenuItem {
 
         text: control.text
         font: control.font
-        color: _appMenuStyle ? "white" : control.enabled ? "#26282a" : "#bdbebf"
+        color: _appMenuStyle ? "white" : control.enabled ? "#333333" : "#828282"
         lineHeightMode: _appMenuStyle ? Text.FixedHeight : Text.ProportionalHeight
         lineHeight: _appMenuStyle ? Math.round(22 * _px) : 1.0
         elide: _appMenuStyle ? Text.ElideRight : Text.ElideNone
@@ -104,8 +104,8 @@ T.MenuItem {
         readonly property bool _atEnd: _appMenuStyle !== control.mirrored
         x: _atEnd ? control.width - width - control.rightPadding : control.leftPadding
         y: control.topPadding + (control.availableHeight - height) / 2
-        width: _appMenuStyle ? Math.round(32 * control._px) : implicitWidth
-        height: _appMenuStyle ? width : implicitHeight
+        width: Math.round(32 * control._px)
+        height: width
 
         visible: control.checked
         source: control.checkable ? "images/checkmark.png" : ""
@@ -114,20 +114,20 @@ T.MenuItem {
 
     //! [background]
     background: Item {
-        implicitWidth: _appMenuStyle ? 0 : 200
-        implicitHeight: _appMenuStyle ? 0 : 40
+        implicitWidth: _appMenuStyle ? 0 : Units.enyoPx(180)
+        implicitHeight: _appMenuStyle ? 0 : Units.enyoPx(42)
 
         // Show a separator between items
         Rectangle {
-            y: parent.height-1
-            height: 1
+            y: parent.height - Units.enyoPx(1)
+            height: Units.enyoPx(1)
             width: parent.width
             color: '#ADADAD'
             visible: !_appMenuStyle && _index < _totalCount - 1
         }
         Rectangle {
             y: parent.height
-            height: 1
+            height: Units.enyoPx(1)
             width: parent.width
             color: '#ECECEC'
             visible: !_appMenuStyle && _index < _totalCount - 1

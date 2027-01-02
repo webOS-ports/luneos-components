@@ -37,64 +37,58 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
+
+// Drawn as Slider.qml is, with two handles
 T.RangeSlider {
     id: control
 
-    implicitWidth: Math.max(background ? background.implicitWidth : 0,
-        Math.max(background ? background.implicitWidth : 0,
-            first.handle ? first.handle.implicitWidth : 0,
-                second.handle ? second.handle.implicitWidth : 0) + leftPadding + rightPadding)
-    implicitHeight: Math.max(background ? background.implicitHeight : 0,
-        Math.max(background ? background.implicitHeight : 0,
-            first.handle ? first.handle.implicitHeight : 0,
-                second.handle ? second.handle.implicitHeight : 0) + topPadding + bottomPadding)
+    readonly property bool _horizontal: control.orientation === Qt.Horizontal
+    readonly property real _overhang: Units.enyoPx(20)
 
-    padding: 6
+    implicitWidth: _horizontal ? Units.enyoPx(200) : Units.enyoPx(40)
+    implicitHeight: _horizontal ? Units.enyoPx(52) : Units.enyoPx(200)
+
+    leftPadding: _horizontal ? -_overhang : 0
+    rightPadding: leftPadding
+    topPadding: _horizontal ? 0 : -_overhang
+    bottomPadding: topPadding
+
+    opacity: enabled ? 1 : 0.4
 
     //! [firstHandle]
-    first.handle: Rectangle {
-        x: control.leftPadding + (horizontal ? control.first.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
-        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : control.first.visualPosition * (control.availableHeight - height))
-        implicitWidth: 28
-        implicitHeight: 28
-        radius: width / 2
-        border.width: activeFocus ? 2 : 1
-        border.color: control.enabled ? (activeFocus ? "#0066ff" : (control.first.pressed ? "#808080" : "#909090")) : "#d6d6d6"
-        color: control.enabled ? (first.pressed ? (activeFocus ? "#cce0ff" : "#f6f6f6") : (activeFocus ? "#f0f6ff" : "#ffffff")) : "#fdfdfd"
-
-        readonly property bool horizontal: control.orientation === Qt.Horizontal
+    first.handle: Image {
+        x: control.leftPadding + (control._horizontal ? control.first.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
+        y: control.topPadding + (control._horizontal ? (control.availableHeight - height) / 2 : control.first.visualPosition * (control.availableHeight - height))
+        width: Units.enyoPx(40)
+        height: Units.enyoPx(40)
+        source: control.first.pressed ? "images/slider-handle-pressed.png" : "images/slider-handle.png"
+        smooth: true
     }
     //! [firstHandle]
 
     //! [secondHandle]
-    second.handle: Rectangle {
-        x: control.leftPadding + (horizontal ? control.second.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
-        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : control.second.visualPosition * (control.availableHeight - height))
-        implicitWidth: 28
-        implicitHeight: 28
-        radius: width / 2
-        border.width: activeFocus ? 2 : 1
-        border.color: control.enabled ? (activeFocus ? "#0066ff" : (control.first.pressed ? "#808080" : "#909090")) : "#d6d6d6"
-        color: control.enabled ? (second.pressed ? (activeFocus ? "#cce0ff" : "#f6f6f6") : (activeFocus ? "#f0f6ff" : "#ffffff")) : "#fdfdfd"
-
-        readonly property bool horizontal: control.orientation === Qt.Horizontal
+    second.handle: Image {
+        x: control.leftPadding + (control._horizontal ? control.second.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
+        y: control.topPadding + (control._horizontal ? (control.availableHeight - height) / 2 : control.second.visualPosition * (control.availableHeight - height))
+        width: Units.enyoPx(40)
+        height: Units.enyoPx(40)
+        source: control.second.pressed ? "images/slider-handle-pressed.png" : "images/slider-handle.png"
+        smooth: true
     }
     //! [secondHandle]
 
     //! [background]
-    background: Rectangle {
-        x: control.leftPadding + (horizontal ? 0 : (control.availableWidth - width) / 2)
-        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : 0)
-        implicitWidth: horizontal ? 200 : 6
-        implicitHeight: horizontal ? 6 : 200
-        width: horizontal ? control.availableWidth : implicitWidth
-        height: horizontal ? implicitHeight : control.availableHeight
-        radius: 3
-        opacity: control.enabled ? 1 : 0.3
-        color: "#e0e0e0"
-        scale: horizontal && control.mirrored ? -1 : 1
+    background: ArtBorderImage {
+        source: control._horizontal ? "images/slider-track.png" : "images/slider-track-vertical.png"
+        border.left: control._horizontal ? 6 : 0; border.right: border.left
+        border.top: control._horizontal ? 0 : 6; border.bottom: border.top
 
-        readonly property bool horizontal: control.orientation === Qt.Horizontal
+        x: control._horizontal ? 0 : (control.width - width) / 2
+        y: control._horizontal ? (control.height - height) / 2 : 0
+        width: control._horizontal ? control.width : Units.enyoPx(10)
+        height: control._horizontal ? Units.enyoPx(10) : control.height
     }
     //! [background]
 }

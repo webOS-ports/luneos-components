@@ -19,6 +19,13 @@
 #include "fontutils.h"
 #include "units.h"
 
+#include <QStringView>
+#include <cmath>
+
+/* Far beyond any text, and far below where a size times the grid unit stops
+ * fitting an int. */
+#define MAX_ENYO_FONT_PX 10000.0f
+
 namespace luna
 {
 
@@ -64,10 +71,21 @@ namespace luna
 /*!
  * \qmlmethod real FontUtils::sizeToPixels(string size)
  * The function calculates the pixel size of a given scale. The size scale can be
- * one of the strings specified at modularScale function. On failure returns 0.
+ * one of the strings specified at modularScale function, or a size in the pixels
+ * of Enyo's stylesheets, such as "16px" (see Units.enyoPx), for text that has to
+ * come out the size webOS drew it. On failure returns 0.
  */
 qreal FontUtils::sizeToPixels(const QString &size)
 {
+    if (size.endsWith(QLatin1String("px"))) {
+        bool ok = false;
+        const float px = QStringView(size).chopped(2).toFloat(&ok);
+        // toFloat() takes "nan" and "inf" as numbers; neither is a size, and
+        // nor is one that would not fit the int Units rounds it to
+        if (!ok || !std::isfinite(px) || px <= 0.0f || px > MAX_ENYO_FONT_PX)
+            return 0.0;
+        return Units::_enyoPx(px);
+    }
     return modularScale(size) * Units::_dp(14);
 }
 

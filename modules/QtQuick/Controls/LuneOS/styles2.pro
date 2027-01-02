@@ -4,6 +4,7 @@ SUBDIRS += plugin
 
 QML_FILES = \
     ApplicationWindow.qml \
+    ArtBorderImage.qml \
     BusyIndicator.qml \
     Button.qml \
     CheckBox.qml \
@@ -15,6 +16,7 @@ QML_FILES = \
     DialogButtonBox.qml \
     Drawer.qml \
     Frame.qml \
+    GroupRows.qml \
     GroupBox.qml \
     ItemDelegate.qml \
     ListDelegateSeparator.qml \

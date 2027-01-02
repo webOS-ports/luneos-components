@@ -44,22 +44,31 @@ T.Switch {
     id: control
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
-                            contentItem.implicitWidth + leftPadding + rightPadding)
+                            contentItem.implicitWidth + 2 * padding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight,
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
-    spacing: 6
+    // As wide as the group it is in, it is a row of it: no padding of its own
+    // at the sides, and an Item's 10px above and below
+    readonly property real _groupInset: GroupRows.inset(control)
+    property bool isFormRow: _groupInset > 0
+
+    padding: Units.enyoPx(6)
+    topPadding: isFormRow ? Units.enyoPx(10) : padding
+    bottomPadding: topPadding
+    leftPadding: isFormRow ? 0 : padding
+    rightPadding: leftPadding
+    spacing: Units.enyoPx(6)
 
     readonly property string _textColor: LuneOSSwitch.textColor
     readonly property string _onLabel: LuneOSSwitch.labelOn
     readonly property string _offLabel: LuneOSSwitch.labelOff
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: FontUtils.sizeToPixels("18px")
+    font.weight: Font.Normal
 
     //! [indicator]
     indicator: SwitchIndicatorLuneOS {
@@ -80,7 +89,7 @@ T.Switch {
 
         text: control.text
         font: control.font
-        opacity: control.enabled ? 1 : 0.3
+        opacity: control.enabled ? 1 : 0.5
         color: control._textColor
         elide: Text.ElideRight
         visible: control.text

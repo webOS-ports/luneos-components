@@ -1,5 +1,6 @@
 # Unit tests for LunaNext.Common's C++: the sizes Units gives and the
-# uiScale it takes (units.cpp), the panel shape SettingsAdapter reads
+# uiScale it takes (units.cpp), the text sizes FontUtils gives
+# (fontutils.cpp), the panel shape SettingsAdapter reads
 # (settingsadapter.cpp), and what FileUtils says of a file (fileutils.cpp).
 # See README.md.
 #
@@ -15,14 +16,16 @@ QT = core gui qml
 
 INCLUDEPATH += ..
 
-HEADERS += ../units.h ../settingsadapter.h ../fileutils.h
+HEADERS += ../units.h ../fontutils.h ../settingsadapter.h ../fileutils.h
 
 SOURCES += \
     unit/main.cpp \
     unit/test_units.cpp \
+    unit/test_fontutils.cpp \
     unit/test_settingsadapter.cpp \
     unit/test_fileutils.cpp \
     ../units.cpp \
+    ../fontutils.cpp \
     ../fileutils.cpp \
     ../settingsadapter.cpp
 

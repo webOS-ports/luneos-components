@@ -8,12 +8,17 @@ gtest, for the module's C++:
   (or ui-scale file) of `nan` or `inf` is no scale, and a `GRID_UNIT_PX` of
   `nan` no grid unit; a scale is clamped to 0.75-1.5; below a scale of 1 a
   1dp or 2dp size stays 1 or 2 pixels, and above it is a whole multiple; a
-  scale that is no number is not written.
+  scale that is no number is not written. `enyoPx` is a tenth of the grid
+  unit for each pixel of Enyo's stylesheets, and a pixel or more of those is
+  never no pixel at all.
 
   The ui-scale file is `/var/luna/preferences/ui-scale`, which the tests do
   not write on the build host: there the scale comes from the environment,
   and `persistUiScale` fails to open the file whatever it is given, so the
   last test only shows its check on a device.
+- `test_fontutils.cpp`: the text sizes `FontUtils` gives. A named size is its
+  share of 14dp; one in Enyo's pixels (`"16px"`) is `Units.enyoPx` of it, and
+  one that is no number, not positive, not finite or over 10000 is no size.
 - `test_settingsadapter.cpp`: the panel shape `SettingsAdapter` reads. Cutouts
   are `x y w h` rects; one with a field that is no number, without four
   fields or without area is dropped and the others kept. Corner radii are one

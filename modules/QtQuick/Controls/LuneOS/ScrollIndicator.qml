@@ -47,14 +47,14 @@ T.ScrollIndicator {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    padding: 2
+    padding: Units.enyoPx(2)
 
     //! [contentItem]
     contentItem: Rectangle {
         id: indicator
 
-        implicitWidth: 2
-        implicitHeight: 2
+        implicitWidth: Units.enyoPx(2)
+        implicitHeight: Units.enyoPx(2)
 
         color: "#bdbebf"
         visible: control.size < 1.0

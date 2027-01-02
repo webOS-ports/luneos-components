@@ -37,6 +37,9 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
+
 T.ProgressBar {
     id: control
 
@@ -47,17 +50,17 @@ T.ProgressBar {
 
     //! [contentItem]
     contentItem: Item {
-        implicitHeight: 18
-        implicitWidth: 200
+        implicitHeight: Units.enyoPx(12)
+        implicitWidth: Units.enyoPx(200)
 
-        BorderImage {
+        ArtBorderImage {
             source: "images/progress-bar-inner.png"
-            border.left: 4; border.top: 8
-            border.right: 4; border.bottom: 8
+            border.left: 6
+            border.right: 6
 
             anchors.verticalCenter: parent.verticalCenter
             scale: control.mirrored ? -1 : 1
-            height: 18
+            height: Units.enyoPx(12)
             width: control.indeterminate ? control.availableWidth/3 : (control.position*control.availableWidth)
             x: 0
 
@@ -72,15 +75,15 @@ T.ProgressBar {
     //! [contentItem]
 
     //! [background]
-    background: BorderImage {
+    background: ArtBorderImage {
         source: "images/progress-bar.png"
-        border.left: 4; border.top: 8
-        border.right: 4; border.bottom: 8
+        border.left: 6
+        border.right: 6
 
         x: control.leftPadding
         y: control.topPadding + (control.availableHeight - height) / 2
         width: control.availableWidth
-        height: 18
+        height: Units.enyoPx(12)
     }
     //! [background]
 }

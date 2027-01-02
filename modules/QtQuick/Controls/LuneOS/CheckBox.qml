@@ -37,25 +37,35 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import QtQuick.Controls.LuneOS 2.0
 import LunaNext.Common 0.1
 
 T.CheckBox {
     id: control
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
-                            contentItem.implicitWidth + leftPadding + rightPadding)
+                            contentItem.implicitWidth + 2 * padding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              Math.max(contentItem.implicitHeight,
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: 6
-    spacing: 6
-    opacity: enabled ? 1 : 0.2
+    // As wide as the group it is in, it is a row of it: no padding of its own
+    // at the sides, and an Item's 10px above and below
+    readonly property real _groupInset: GroupRows.inset(control)
+    property bool isFormRow: _groupInset > 0
+
+    padding: Units.enyoPx(6)
+    topPadding: isFormRow ? Units.enyoPx(10) : padding
+    bottomPadding: topPadding
+    leftPadding: isFormRow ? 0 : padding
+    rightPadding: leftPadding
+    spacing: Units.enyoPx(8)
+    opacity: enabled ? 1 : 0.4
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
-    font.weight: Font.Light
+    font.pixelSize: FontUtils.sizeToPixels("18px")
+    font.weight: Font.Normal
 
     //! [indicator]
     indicator: CheckIndicatorLuneOS {
@@ -72,7 +82,7 @@ T.CheckBox {
 
         text: control.text
         font: control.font
-        color: control.down ? "#26282a" : "#353637"
+        color: "#333333"
         elide: Text.ElideRight
         visible: control.text
         horizontalAlignment: Text.AlignLeft

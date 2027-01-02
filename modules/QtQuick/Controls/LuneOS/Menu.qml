@@ -80,10 +80,10 @@ T.Menu {
                              contentItem ? contentItem.implicitHeight : 0) + topPadding + bottomPadding
 
     margins: 0
-    leftPadding: _appMenuStyle ? Math.round(1 * _px) : 20
-    rightPadding: _appMenuStyle ? Math.round(10 * _px) : 20
-    topPadding: _appMenuStyle ? 0 : 10
-    bottomPadding: _appMenuStyle ? Math.round(20 * _px) : 10
+    leftPadding: _appMenuStyle ? Math.round(1 * _px) : Units.enyoPx(13)
+    rightPadding: _appMenuStyle ? Math.round(10 * _px) : Units.enyoPx(13)
+    topPadding: _appMenuStyle ? 0 : Units.enyoPx(8)
+    bottomPadding: _appMenuStyle ? Math.round(20 * _px) : Units.enyoPx(8)
 
     readonly property bool _appMenuStyle: LuneOSMenu.appMenuStyle
 
@@ -118,10 +118,13 @@ T.Menu {
 
     //! [background]
     background: Item {
-        // The app menu's frame is at least 210px wide, 10px of it left of the menu
-        implicitWidth: _appMenuStyle ? Math.round(200 * control._px) : generalStyleBg.implicitWidth
-        implicitHeight: _appMenuStyle ? 0 : generalStyleBg.implicitHeight
-        BorderImage {
+        // The app menu's frame is at least 210px wide, 10px of it left of the
+        // menu. A plain menu is as wide as its items, which have a width of
+        // their own (MenuItem), and as high as them: its frame has no size
+        // to add, now that it is scaled to the menu and not the other way.
+        implicitWidth: _appMenuStyle ? Math.round(200 * control._px) : 0
+        implicitHeight: 0
+        ArtBorderImage {
             id: generalStyleBg
             source: "images/menu-background.png"
             border.left: 20; border.top: 20

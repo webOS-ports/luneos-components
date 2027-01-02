@@ -43,8 +43,8 @@ T.Label {
     id: control
 
     font.family: "Prelude"
-    font.pixelSize: FontUtils.sizeToPixels("medium")
+    font.pixelSize: FontUtils.sizeToPixels("18px")
 
-    color: "#26282a"
+    color: "#333333"
     linkColor: "#45a7d7" // TODO
 }

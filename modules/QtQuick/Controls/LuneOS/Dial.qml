@@ -37,11 +37,13 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import LunaNext.Common 0.1
+
 T.Dial {
     id: control
 
-    implicitWidth: 184
-    implicitHeight: 184
+    implicitWidth: Units.enyoPx(184)
+    implicitHeight: Units.enyoPx(184)
 /*
     //! [background]
     background: DialRing {
@@ -58,8 +60,8 @@ T.Dial {
         id: handleItem
         x: background.x + background.width / 2 - handle.width / 2
         y: background.y + background.height / 2 - handle.height / 2
-        width: 14
-        height: 10
+        width: Units.enyoPx(14)
+        height: Units.enyoPx(10)
         source: "image://default/dial-indicator/" + (control.visualFocus ? "#0066ff" : "#353637")
         sourceSize.width: width
         sourceSize.height: height

@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import LunaNext.Common 0.1
+
 T.Frame {
     id: control
 
@@ -46,7 +48,7 @@ T.Frame {
     contentWidth: contentItem.implicitWidth || (contentChildren.length === 1 ? contentChildren[0].implicitWidth : 0)
     contentHeight: contentItem.implicitHeight || (contentChildren.length === 1 ? contentChildren[0].implicitHeight : 0)
 
-    padding: 12
+    padding: Units.enyoPx(12)
 
     //! [contentItem]
     contentItem: Item { }
@@ -55,7 +57,7 @@ T.Frame {
     //! [background]
     background: Rectangle {
         color: "transparent"
-        radius: 12
+        radius: Units.enyoPx(8)
         border.color: "#7b7b7b"
     }
     //! [background]

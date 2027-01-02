@@ -37,6 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import LunaNext.Common 0.1
+
 T.TabBar {
     id: control
 
@@ -45,12 +47,12 @@ T.TabBar {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    spacing: 1
+    spacing: Units.enyoPx(1)
 
     //! [contentItem]
     contentItem: ListView {
         implicitWidth: contentWidth
-        implicitHeight: 40
+        implicitHeight: Units.enyoPx(40)
 
         model: control.contentModel
         currentIndex: control.currentIndex

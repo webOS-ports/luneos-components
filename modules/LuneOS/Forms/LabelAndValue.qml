@@ -23,6 +23,9 @@ import QtQuick.Controls.LuneOS 2.0
 import LunaNext.Common 0.1
 
 Item {
+    // A row of a group: brings its own room above and below (see GroupBox)
+    readonly property bool isFormRow: true
+
     property alias label: labelName.text
     property alias value: labelValue.text
 
@@ -31,13 +34,13 @@ Item {
     // As wide as what it sits in, like LabelAndSwitch: a Column (FormGroup's)
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
-    height: Units.gu(6)
-    implicitHeight: Units.gu(6)
+    height: implicitHeight
+    implicitHeight: Units.enyoPx(44)
     Label {
         id: labelName
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
     Label {
         id: labelValue
@@ -50,6 +53,6 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
-        font.pixelSize: FontUtils.sizeToPixels("16pt")
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 }

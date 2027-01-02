@@ -37,16 +37,18 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
+import LunaNext.Common 0.1
+
 T.Tumbler {
     id: control
-    implicitWidth: 60
-    implicitHeight: 200
+    implicitWidth: Units.enyoPx(60)
+    implicitHeight: Units.enyoPx(200)
 
     //! [delegate]
     delegate: Text {
         id: label
         text: modelData
-        color: control.visualFocus ? "#0066ff" : "#26282a"
+        color: control.visualFocus ? "#0066ff" : "#333333"
         font: control.font
         opacity: (1.0 - Math.abs(Tumbler.displacement) / (visibleItemCount / 2)) * (control.enabled ? 1 : 0.6)
         horizontalAlignment: Text.AlignHCenter

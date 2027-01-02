@@ -44,6 +44,7 @@ Image {
     property Item control
 
     source: control.checkState === Qt.Checked ? "images/checkbox-checked.png" : "images/checkbox-unchecked.png"
-    height: Units.gu(2.4)
-    width: Units.gu(2.4)
+    // checkbox.png's 32px frame (Onyx's CheckBox.css)
+    height: Units.enyoPx(32)
+    width: Units.enyoPx(32)
 }

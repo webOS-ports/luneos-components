@@ -74,3 +74,9 @@ function dp(value) {
 function gu(value) {
     return Math.round(value * profileGridUnit() * uiScale);
 }
+
+// A length in the pixels of Enyo's stylesheets: a grid unit is ten of them
+function enyoPx(value) {
+    var pixels = Math.round(value * profileGridUnit() * uiScale / 10);
+    return (value >= 1 && pixels < 1) ? 1 : pixels;
+}
