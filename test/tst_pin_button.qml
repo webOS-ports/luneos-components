@@ -40,5 +40,31 @@ Item {
             fuzzyCompare(image.height, Units.gu(5), 1);
             fuzzyCompare(image.x + image.width / 2, del.width / 2, 1);
         }
+
+        function darkLines(item) {
+            var found = [];
+            if (item.color !== undefined && item.radius !== undefined
+                    && Math.abs(item.color.a - 0.4) < 0.01)
+                found.push(item);
+            for (var i = 0; i < item.children.length; i++)
+                found = found.concat(darkLines(item.children[i]));
+            return found;
+        }
+
+        // webOS's lines were a pixel of its own, not of a denser screen
+        function test_grid_data() { return test_sizes_data(); }
+
+        function test_grid(data) {
+            Settings.setProfile(data.tag);
+            var component = Qt.createComponent("../modules/LuneOS/Passcode/PinPad.qml");
+            compare(component.status, Component.Ready, component.errorString());
+            var pad = createTemporaryObject(component, root);
+            var line = Math.max(1, Math.round(Units.gu(0.1)));
+            var lines = darkLines(pad);
+            compare(lines.length, 7);
+            lines.forEach(function(l) { compare(Math.min(l.width, l.height), line); });
+            // The first ends where the keys begin
+            compare(lines[0].mapToItem(pad, 0, line).y, Units.gu(0.4));
+        }
     }
 }
