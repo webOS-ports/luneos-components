@@ -38,6 +38,11 @@ public:
 
     Q_INVOKABLE float dp(float value);
     Q_INVOKABLE float gu(float value);
+    /* A length given in the pixels of Enyo's stylesheets, in this screen's.
+     * Those are the TouchPad's, where a grid unit is ten of them, so a number
+     * can be read straight off Onyx's CSS, and it is the scale the web apps
+     * are drawn at. A length of a pixel or more never comes out as none. */
+    Q_INVOKABLE float enyoPx(float value);
     QString resolveResource(const QUrl& url);
 
     float gridUnit();
@@ -60,6 +65,7 @@ private:
 
     static void initialise();
     static float _dp(float value);
+    static float _enyoPx(float value);
     friend class FontUtils;
 };
 

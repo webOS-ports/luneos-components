@@ -24,6 +24,9 @@
 
 #define ENV_GRID_UNIT_PX "GRID_UNIT_PX"
 #define DEFAULT_GRID_UNIT_PX 8
+/* Enyo's stylesheets are written in the TouchPad's pixels, and its grid unit
+ * is ten of them. */
+#define ENYO_PX_PER_GRID_UNIT 10.0f
 
 /*
  * How much larger or smaller than normal the interface should be drawn, as a
@@ -180,6 +183,24 @@ float Units::_dp(float value)
 float Units::gu(float value)
 {
     return qRound(value * mGridUnit);
+}
+
+float Units::enyoPx(float value)
+{
+    return _enyoPx(value);
+}
+
+float Units::_enyoPx(float value)
+{
+    // FontUtils gets here without a Units having been made; see _dp()
+    if (!mInitialised)
+        initialise();
+
+    const float pixels = qRound(value * mGridUnit / ENYO_PX_PER_GRID_UNIT);
+    // a 1px rule has to stay a rule, however small the grid unit
+    if (value >= 1.0f && pixels < 1.0f)
+        return 1.0f;
+    return pixels;
 }
 
 } // luna
