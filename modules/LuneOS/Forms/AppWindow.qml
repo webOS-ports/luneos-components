@@ -84,6 +84,8 @@ WebOSWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         height: appWindow.headerHeight
+        // Its shadow falls on the page, which is declared after it
+        z: 1
 
         title: stack.currentItem && stack.currentItem.title ? stack.currentItem.title : appWindow.defaultTitle
         compact: width < Units.gu(50)

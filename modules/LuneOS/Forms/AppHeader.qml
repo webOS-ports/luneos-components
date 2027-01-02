@@ -54,8 +54,10 @@ Pane {
     padding: 0
 
     implicitHeight: Units.enyoPx(54)
-    // The shadow falls on the page, which is declared after the header
-    z: 1
+    // The 3px shadow is drawn under the header, outside it. What comes after
+    // the header in its parent covers it unless the header is raised (as
+    // AppWindow does); not raised here, or a header used as a bar inside a
+    // page or as a background would lie over its neighbours.
 
     background: Item {
         ArtBorderImage {

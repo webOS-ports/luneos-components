@@ -41,6 +41,27 @@ TestCase {
         }
     }
 
+    Component {
+        id: barInAPage
+        Item {
+            property alias bar: bar
+            property alias below: below
+            AppHeader { id: bar; width: 300; height: 54; title: "Bar" }
+            Rectangle { id: below; y: 40; width: 300; height: 40 }
+        }
+    }
+
+    // The header's shadow is drawn under it, so the window raises the header
+    // over the page. A header on its own is not raised: as a bar inside a
+    // page it lay over what followed it (Music's Now Playing, Videos' tabs).
+    function test_only_the_windows_header_is_raised() {
+        var win = createTemporaryObject(withPage, this);
+        verify(win.header.z > win.pageStack.z, "the window's header is over the page");
+        var page = createTemporaryObject(barInAPage, this);
+        compare(page.bar.z, 0);
+        verify(page.bar.z <= page.below.z, "what is declared after a bar is drawn over it");
+    }
+
     function test_opens_on_the_initial_page() {
         failOnWarning(/StackView/);
         var win = createTemporaryObject(withPage, this);
