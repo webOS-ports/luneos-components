@@ -80,6 +80,11 @@ T.GroupBox {
             // Rules are drawn between rows; a Repeater is not drawn at all
             if (child.isRule || child instanceof Repeater)
                 continue;
+            // Not into a list: what it shows comes and goes with its height,
+            // which depends on the answer (a binding loop in Remote's picker).
+            // A list of rows that wants the edge to itself says isFormRow.
+            if (child instanceof Flickable)
+                return false;
             if (child.children.length === 0 || depth >= 5)
                 return false;
             var inside = _endsInRow(child, last, depth + 1);
