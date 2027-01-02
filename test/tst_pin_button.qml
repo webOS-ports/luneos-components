@@ -41,6 +41,25 @@ Item {
             fuzzyCompare(image.x + image.width / 2, del.width / 2, 1);
         }
 
+        // The glow of a held key fills it, with webOS's 10 px border
+        function test_highlight_data() { return test_sizes_data(); }
+
+        function test_highlight(data) {
+            Settings.setProfile(data.tag);
+            var component = Qt.createComponent("../modules/LuneOS/Passcode/PinButton.qml");
+            var key = createTemporaryObject(component, root, { width: Units.gu(10.6), height: Units.gu(5.5), caption: "5" });
+            var glow = null;
+            for (var i = 0; i < key.children.length; i++)
+                if (key.children[i].border !== undefined)
+                    glow = key.children[i];
+            tryCompare(glow, "status", Image.Ready);
+            verify(!glow.visible);
+            fuzzyCompare(glow.width * glow.scale, key.width, 0.1);
+            fuzzyCompare(glow.height * glow.scale, key.height, 0.1);
+            fuzzyCompare(glow.border.left * glow.scale, Units.gu(1), 0.5);
+            fuzzyCompare(glow.sourceSize.height * glow.scale, Units.gu(5.5), 0.5);
+        }
+
         function darkLines(item) {
             var found = [];
             if (item.color !== undefined && item.radius !== undefined
