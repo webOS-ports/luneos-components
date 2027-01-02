@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.CheckDelegate {
     id: control
@@ -51,13 +52,13 @@ T.CheckDelegate {
 
     readonly property bool isFormRow: true
     // In a group, the group has padded the sides
-    padding: WebOSPx.px(10)
-    leftPadding: WebOSPx.groupInset(control) > 0 ? 0 : padding
+    padding: Units.enyoPx(10)
+    leftPadding: GroupRows.inset(control) > 0 ? 0 : padding
     rightPadding: leftPadding
-    spacing: WebOSPx.px(10)
+    spacing: Units.enyoPx(10)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
 
     //! [contentItem]
     contentItem: Text {
@@ -85,8 +86,8 @@ T.CheckDelegate {
 
     //! [background]
     background: Rectangle {
-        implicitWidth: WebOSPx.px(100)
-        implicitHeight: WebOSPx.px(43)
+        implicitWidth: Units.enyoPx(100)
+        implicitHeight: Units.enyoPx(43)
         visible: control.down || control.highlighted
         color: control.down ? "#bdbebf" : "#eeeeee"
     }

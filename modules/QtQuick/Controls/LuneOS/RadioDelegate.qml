@@ -50,8 +50,8 @@ T.RadioDelegate {
                                       indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: WebOSPx.px(10)
-    spacing: WebOSPx.px(10)
+    padding: Units.enyoPx(10)
+    spacing: Units.enyoPx(10)
 
     readonly property int _index: typeof index !== 'undefined' ? index : 0
     readonly property int _totalCount: ((!!ListView.view) && (!!ListView.view.model)) ? (ListView.view.model.count || ListView.view.model.length || 0) : 0
@@ -59,7 +59,7 @@ T.RadioDelegate {
     readonly property bool _reallyUseCollapsedLayout: _useCollapsedLayout && _totalCount>0 && index >= 0
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     //! [contentItem]

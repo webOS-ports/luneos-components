@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.ToolButton {
     id: control
@@ -47,13 +48,13 @@ T.ToolButton {
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
     // Onyx's ToolButton.css
-    padding: WebOSPx.px(8)
-    leftPadding: WebOSPx.px(12)
-    rightPadding: WebOSPx.px(12)
+    padding: Units.enyoPx(8)
+    leftPadding: Units.enyoPx(12)
+    rightPadding: Units.enyoPx(12)
     opacity: enabled ? 1 : 0.4
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(16)
+    font.pixelSize: FontUtils.sizeToPixels("16px")
 
     //! [contentItem]
     // Not a Loader: sized to nothing before it had loaded, it left the
@@ -61,7 +62,7 @@ T.ToolButton {
     contentItem: Item {
         readonly property bool _iconOnly: control.display === T.AbstractButton.IconOnly
         implicitWidth: _iconOnly ? icon.width : caption.implicitWidth
-        implicitHeight: _iconOnly ? icon.height : WebOSPx.px(20)
+        implicitHeight: _iconOnly ? icon.height : Units.enyoPx(20)
 
         Text {
             id: caption

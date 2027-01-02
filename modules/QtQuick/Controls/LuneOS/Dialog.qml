@@ -50,12 +50,12 @@ T.Dialog {
                              + (implicitFooterHeight > 0 ? implicitFooterHeight + spacing : 0))
 
     // The same 20px as the style's Popup
-    padding: WebOSPx.px(20)
-    topPadding: header && header.visible ? Units.gu(1) : WebOSPx.px(20)
-    bottomPadding: footer && footer.visible ? Units.gu(1) : WebOSPx.px(20)
+    padding: Units.enyoPx(20)
+    topPadding: header && header.visible ? Units.gu(1) : Units.enyoPx(20)
+    bottomPadding: footer && footer.visible ? Units.gu(1) : Units.enyoPx(20)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     background: ArtBorderImage {
@@ -69,12 +69,12 @@ T.Dialog {
         visible: control.title !== ""
         elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
-        topPadding: WebOSPx.px(20)
-        leftPadding: WebOSPx.px(20)
-        rightPadding: WebOSPx.px(20)
+        topPadding: Units.enyoPx(20)
+        leftPadding: Units.enyoPx(20)
+        rightPadding: Units.enyoPx(20)
         font.family: "Prelude"
         // enyo-modaldialog-title: 1rem, not bold
-        font.pixelSize: WebOSPx.px(20)
+        font.pixelSize: FontUtils.sizeToPixels("20px")
         color: "#333333"
     }
 

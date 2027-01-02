@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.GroupBox {
     id: control
@@ -62,7 +63,7 @@ T.GroupBox {
     readonly property bool _rowFirst: _endsInRow(contentItem, false, 0) === true
     readonly property bool _rowLast: _endsInRow(contentItem, true, 0) === true
     // What a row's rule and highlight reach out by, up to the edge line
-    readonly property real groupRowInset: leftPadding - WebOSPx.px(2)
+    readonly property real groupRowInset: leftPadding - Units.enyoPx(2)
 
     // Whether the first (or last) thing shown in the group is a row, which
     // LuneOS.Forms' rows and the delegates say of themselves. Looks through
@@ -89,12 +90,12 @@ T.GroupBox {
     }
 
     spacing: 0
-    padding: WebOSPx.px(12)
-    topPadding: WebOSPx.px((_titled ? 26 : 0) + (_rowFirst ? 2 : _titled ? 10 : 8))
-    bottomPadding: WebOSPx.px(_rowLast ? 2 : 8)
+    padding: Units.enyoPx(12)
+    topPadding: Units.enyoPx((_titled ? 26 : 0) + (_rowFirst ? 2 : _titled ? 10 : 8))
+    bottomPadding: Units.enyoPx(_rowLast ? 2 : 8)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(14)
+    font.pixelSize: FontUtils.sizeToPixels("14px")
     font.weight: Font.Normal
 
     //! [contentItem]
@@ -106,7 +107,7 @@ T.GroupBox {
         x: control.leftPadding
         width: control.availableWidth
         // No height without a title: the template adds the label's to the group
-        height: control._titled ? WebOSPx.px(30) : 0
+        height: control._titled ? Units.enyoPx(30) : 0
         visible: control._titled
 
         text: control.title

@@ -18,6 +18,7 @@
 import QtQuick 2.12
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 /*
  * A BorderImage of the images-1.5 art, at the size webOS draws it.
@@ -39,7 +40,7 @@ Item {
         id: image
         width: art.width / scale
         height: art.height / scale
-        scale: WebOSPx.artScale
+        scale: Units.gu(1000) / 15000
         transformOrigin: Item.TopLeft
         smooth: true
     }

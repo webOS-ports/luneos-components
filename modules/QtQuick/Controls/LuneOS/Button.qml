@@ -51,12 +51,12 @@ T.Button {
 
     // Onyx's Button.css: a 4px frame, then 4px above and below the caption and
     // 8px either side of it; 16px type, 36px high in all
-    padding: WebOSPx.px(8)
-    leftPadding: padding + WebOSPx.px(4)
-    rightPadding: padding + WebOSPx.px(4)
+    padding: Units.enyoPx(8)
+    leftPadding: padding + Units.enyoPx(4)
+    rightPadding: padding + Units.enyoPx(4)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(16)
+    font.pixelSize: FontUtils.sizeToPixels("16px")
     font.weight: Font.Normal
 
     readonly property color _mainColor: LuneOSButton.mainColor
@@ -95,9 +95,9 @@ T.Button {
     //! [background]
     background:
         Rectangle {
-            implicitWidth: WebOSPx.px(120)
-            implicitHeight: WebOSPx.px(36)
-            radius: WebOSPx.px(5)
+            implicitWidth: Units.enyoPx(120)
+            implicitHeight: Units.enyoPx(36)
+            radius: Units.enyoPx(5)
             opacity: enabled ? 1 : 0.4
             visible: !control.flat || control.down || control.checked || control.highlighted
             color: control._mainColor

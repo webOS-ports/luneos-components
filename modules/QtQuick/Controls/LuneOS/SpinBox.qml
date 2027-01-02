@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.SpinBox {
     id: control
@@ -52,10 +52,10 @@ T.SpinBox {
                              down.indicator ? down.indicator.implicitHeight : 0)
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: WebOSPx.px(6)
+    padding: Units.enyoPx(6)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(16)
+    font.pixelSize: FontUtils.sizeToPixels("16px")
     leftPadding: padding + (control.mirrored ? (up.indicator ? up.indicator.width : 0) : (down.indicator ? down.indicator.width : 0))
     rightPadding: padding + (control.mirrored ? (down.indicator ? down.indicator.width : 0) : (up.indicator ? up.indicator.width : 0))
 
@@ -92,7 +92,7 @@ T.SpinBox {
             visible: control.activeFocus
             color: "transparent"
             border.color: "#0066ff"
-            border.width: WebOSPx.px(2)
+            border.width: Units.enyoPx(2)
         }
     }
     //! [contentItem]
@@ -101,21 +101,21 @@ T.SpinBox {
     up.indicator: Rectangle {
         x: control.mirrored ? 0 : parent.width - width
         height: parent.height
-        implicitWidth: WebOSPx.px(40)
-        implicitHeight: WebOSPx.px(40)
+        implicitWidth: Units.enyoPx(40)
+        implicitHeight: Units.enyoPx(40)
         color: up.pressed ? "#d0d0d0" : "#e0e0e0"
 
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
             width: parent.width / 3
-            height: WebOSPx.px(2)
+            height: Units.enyoPx(2)
             color: enabled ? "#333333" : "#bdbebf"
         }
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
-            width: WebOSPx.px(2)
+            width: Units.enyoPx(2)
             height: parent.width / 3
             color: enabled ? "#333333" : "#bdbebf"
         }
@@ -126,15 +126,15 @@ T.SpinBox {
     down.indicator: Rectangle {
         x: control.mirrored ? parent.width - width : 0
         height: parent.height
-        implicitWidth: WebOSPx.px(40)
-        implicitHeight: WebOSPx.px(40)
+        implicitWidth: Units.enyoPx(40)
+        implicitHeight: Units.enyoPx(40)
         color: down.pressed ? "#d0d0d0" : "#e0e0e0"
 
         Rectangle {
             x: (parent.width - width) / 2
             y: (parent.height - height) / 2
             width: parent.width / 3
-            height: WebOSPx.px(2)
+            height: Units.enyoPx(2)
             color: enabled ? "#333333" : "#bdbebf"
         }
     }
@@ -143,7 +143,7 @@ T.SpinBox {
     //! [background]
     background: Rectangle {
         opacity: control.enabled ? 1 : 0.3
-        implicitWidth: WebOSPx.px(140)
+        implicitWidth: Units.enyoPx(140)
         border.color: "#e0e0e0"
     }
     //! [background]

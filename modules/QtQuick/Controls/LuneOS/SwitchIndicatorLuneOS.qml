@@ -37,6 +37,7 @@
 import QtQuick 2.12
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 /*
  * Enyo's ToggleButton, from Onyx's ToggleButton.css: 30px high, the caption in
@@ -53,8 +54,8 @@ Item {
     readonly property bool _on: !!control && control.checked
 
     // As wide as the wider caption, so it does not change size when toggled
-    implicitWidth: WebOSPx.px(8 + 30) + Math.max(WebOSPx.px(36), Math.ceil(Math.max(onWidth.advanceWidth, offWidth.advanceWidth)) + WebOSPx.px(6))
-    implicitHeight: WebOSPx.px(30)
+    implicitWidth: Units.enyoPx(8 + 30) + Math.max(Units.enyoPx(36), Math.ceil(Math.max(onWidth.advanceWidth, offWidth.advanceWidth)) + Units.enyoPx(6))
+    implicitHeight: Units.enyoPx(30)
 
     TextMetrics { id: onWidth; font: caption.font; text: indicator.onLabel.toUpperCase() }
     TextMetrics { id: offWidth; font: caption.font; text: indicator.offLabel.toUpperCase() }
@@ -70,15 +71,15 @@ Item {
         id: caption
         // Centred between the end and the knob, Onyx's padding leaning it
         // 1px away from the knob
-        x: indicator._on ? WebOSPx.px(8 - 1) : WebOSPx.px(30 + 1)
-        width: parent.width - WebOSPx.px(38)
+        x: indicator._on ? Units.enyoPx(8 - 1) : Units.enyoPx(30 + 1)
+        width: parent.width - Units.enyoPx(38)
         height: parent.height
 
         text: indicator._on ? indicator.onLabel : indicator.offLabel
         color: "white"
         opacity: indicator.enabled ? 1 : 0.5
         font.family: "Prelude"
-        font.pixelSize: WebOSPx.px(14)
+        font.pixelSize: FontUtils.sizeToPixels("14px")
         font.bold: true
         font.capitalization: Font.AllUppercase
         horizontalAlignment: Text.AlignHCenter

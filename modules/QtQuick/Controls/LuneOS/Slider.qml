@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 /*
  * Enyo's Slider, from Onyx's Slider.css: a 10px track in the middle of a 52px
@@ -49,10 +50,10 @@ T.Slider {
     id: control
 
     readonly property bool _horizontal: control.orientation === Qt.Horizontal
-    readonly property real _overhang: WebOSPx.px(20)
+    readonly property real _overhang: Units.enyoPx(20)
 
-    implicitWidth: _horizontal ? WebOSPx.px(200) : WebOSPx.px(40)
-    implicitHeight: _horizontal ? WebOSPx.px(52) : WebOSPx.px(200)
+    implicitWidth: _horizontal ? Units.enyoPx(200) : Units.enyoPx(40)
+    implicitHeight: _horizontal ? Units.enyoPx(52) : Units.enyoPx(200)
 
     leftPadding: _horizontal ? -_overhang : 0
     rightPadding: leftPadding
@@ -65,8 +66,8 @@ T.Slider {
     handle: Image {
         x: control.leftPadding + (control._horizontal ? control.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
         y: control.topPadding + (control._horizontal ? (control.availableHeight - height) / 2 : control.visualPosition * (control.availableHeight - height))
-        width: WebOSPx.px(40)
-        height: WebOSPx.px(40)
+        width: Units.enyoPx(40)
+        height: Units.enyoPx(40)
         source: control.pressed ? "images/slider-handle-pressed.png" : "images/slider-handle.png"
         smooth: true
     }
@@ -80,8 +81,8 @@ T.Slider {
 
         x: control._horizontal ? 0 : (control.width - width) / 2
         y: control._horizontal ? (control.height - height) / 2 : 0
-        width: control._horizontal ? control.width : WebOSPx.px(10)
-        height: control._horizontal ? WebOSPx.px(10) : control.height
+        width: control._horizontal ? control.width : Units.enyoPx(10)
+        height: control._horizontal ? Units.enyoPx(10) : control.height
     }
     //! [background]
 }

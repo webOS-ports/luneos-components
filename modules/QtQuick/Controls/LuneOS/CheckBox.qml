@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.CheckBox {
     id: control
@@ -51,19 +52,19 @@ T.CheckBox {
 
     // As wide as the group it is in, it is a row of it: no padding of its own
     // at the sides, and an Item's 10px above and below
-    readonly property real _groupInset: WebOSPx.groupInset(control)
+    readonly property real _groupInset: GroupRows.inset(control)
     property bool isFormRow: _groupInset > 0
 
-    padding: WebOSPx.px(6)
-    topPadding: isFormRow ? WebOSPx.px(10) : padding
+    padding: Units.enyoPx(6)
+    topPadding: isFormRow ? Units.enyoPx(10) : padding
     bottomPadding: topPadding
     leftPadding: isFormRow ? 0 : padding
     rightPadding: leftPadding
-    spacing: WebOSPx.px(8)
+    spacing: Units.enyoPx(8)
     opacity: enabled ? 1 : 0.4
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     //! [indicator]

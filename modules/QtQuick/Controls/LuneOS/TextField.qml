@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.12 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.TextField {
     id: control
@@ -51,9 +52,9 @@ T.TextField {
 
     // Onyx's Input.css: a 14px frame its text reaches 4px into at the sides
     // and 2px above and below
-    padding: WebOSPx.px(10)
-    topPadding: WebOSPx.px(12)
-    bottomPadding: WebOSPx.px(12)
+    padding: Units.enyoPx(10)
+    topPadding: Units.enyoPx(12)
+    bottomPadding: Units.enyoPx(12)
 
     opacity: enabled ? 1 : 0.3
     color: "#333333"
@@ -68,7 +69,7 @@ T.TextField {
     verticalAlignment: TextInput.AlignVCenter
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     Text {

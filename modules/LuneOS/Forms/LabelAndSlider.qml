@@ -64,14 +64,14 @@ Item {
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
     // An Item's 10px above and below, around the label and the slider's 52px
-    implicitHeight: WebOSPx.px(20) + labelName.height + slider.implicitHeight
+    implicitHeight: Units.enyoPx(20) + labelName.height + slider.implicitHeight
 
     Label {
         id: labelName
         anchors.left: parent.left
         anchors.top: parent.top
-        anchors.topMargin: WebOSPx.px(10)
-        font.pixelSize: WebOSPx.px(18)
+        anchors.topMargin: Units.enyoPx(10)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 
     Label {
@@ -80,7 +80,7 @@ Item {
         visible: labelAndSlider.format !== null
         text: labelAndSlider.format ? labelAndSlider.format(slider.value) : ""
         color: Colors.secondaryText
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 
     Slider {

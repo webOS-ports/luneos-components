@@ -37,7 +37,7 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.PageIndicator {
     id: control
@@ -47,13 +47,13 @@ T.PageIndicator {
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    padding: WebOSPx.px(6)
-    spacing: WebOSPx.px(6)
+    padding: Units.enyoPx(6)
+    spacing: Units.enyoPx(6)
 
     //! [delegate]
     delegate: Rectangle {
-        implicitWidth: WebOSPx.px(8)
-        implicitHeight: WebOSPx.px(8)
+        implicitWidth: Units.enyoPx(8)
+        implicitHeight: Units.enyoPx(8)
 
         radius: width / 2
         color: "#28282a" // TODO

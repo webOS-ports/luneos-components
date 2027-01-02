@@ -59,7 +59,7 @@ WebOSWindow {
     property bool showBack: false
 
     // The height of webOS's toolbars
-    property real headerHeight: WebOSPx.px(54)
+    property real headerHeight: Units.enyoPx(54)
 
     readonly property alias pageStack: stack
     readonly property alias header: header

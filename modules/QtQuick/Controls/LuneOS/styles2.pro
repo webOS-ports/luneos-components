@@ -16,6 +16,7 @@ QML_FILES = \
     DialogButtonBox.qml \
     Drawer.qml \
     Frame.qml \
+    GroupRows.qml \
     GroupBox.qml \
     ItemDelegate.qml \
     ListDelegateSeparator.qml \
@@ -49,8 +50,7 @@ QML_FILES = \
     ToolBar.qml \
     ToolButton.qml \
     ToolTip.qml \
-    Tumbler.qml \
-    WebOSPx.qml
+    Tumbler.qml
 
 JS_FILES =
 QMLDIR_FILE = qmldir

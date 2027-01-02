@@ -35,12 +35,12 @@ Item {
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
-    implicitHeight: WebOSPx.px(44)
+    implicitHeight: Units.enyoPx(44)
     Label {
         id: labelName
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
     Label {
         id: labelValue
@@ -53,6 +53,6 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 }

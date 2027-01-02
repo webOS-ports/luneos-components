@@ -53,7 +53,7 @@ Pane {
 
     padding: 0
 
-    implicitHeight: WebOSPx.px(54)
+    implicitHeight: Units.enyoPx(54)
     // The shadow falls on the page, which is declared after the header
     z: 1
 
@@ -68,23 +68,23 @@ Pane {
         Image {
             anchors.top: parent.bottom
             width: parent.width
-            height: WebOSPx.px(3)
+            height: Units.enyoPx(3)
             source: "images/header-shadow.png"
         }
     }
 
     // The room between the Back key and the action, and where the icon and
     // title start in it: centred in the header if they fit there
-    readonly property real _left: backButton.x + backButton.width + WebOSPx.px(10)
-    readonly property real _right: width - (actionLoader.width > 0 ? actionLoader.width + WebOSPx.px(25) : WebOSPx.px(10))
-    readonly property real _iconRoom: iconImage.visible ? iconImage.width + WebOSPx.px(10) : 0
+    readonly property real _left: backButton.x + backButton.width + Units.enyoPx(10)
+    readonly property real _right: width - (actionLoader.width > 0 ? actionLoader.width + Units.enyoPx(25) : Units.enyoPx(10))
+    readonly property real _iconRoom: iconImage.visible ? iconImage.width + Units.enyoPx(10) : 0
     readonly property real _contentWidth: Math.min(_iconRoom + Math.ceil(titleMetrics.advanceWidth) + 2, _right - _left)
     readonly property real _contentX: Math.max(_left, Math.min((width - _contentWidth) / 2, _right - _contentWidth))
 
     TextMetrics {
         id: titleMetrics
         font.family: "Prelude"
-        font.pixelSize: WebOSPx.px(20)
+        font.pixelSize: FontUtils.sizeToPixels("20px")
         text: root.title
     }
 
@@ -108,7 +108,7 @@ Pane {
 
         x: root._contentX
         anchors.verticalCenter: parent.verticalCenter
-        height: Math.min(WebOSPx.px(48), parent.height)
+        height: Math.min(Units.enyoPx(48), parent.height)
         width: visible ? height : 0
         // In a compact header the icon gives way to the Back key: the title
         // is what says where you are
@@ -129,9 +129,9 @@ Pane {
 
         text: root.title
         elide: Text.ElideRight
-        font.pixelSize: WebOSPx.px(20)
+        font.pixelSize: FontUtils.sizeToPixels("20px")
         fontSizeMode: Text.HorizontalFit
-        minimumPixelSize: WebOSPx.px(14)
+        minimumPixelSize: FontUtils.sizeToPixels("14px")
     }
 
     Loader {

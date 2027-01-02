@@ -62,7 +62,7 @@ Item {
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
-    implicitHeight: WebOSPx.px(50)
+    implicitHeight: Units.enyoPx(50)
 
     Label {
         id: labelName
@@ -71,7 +71,7 @@ Item {
         anchors.rightMargin: Units.gu(1)
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 
     FormTextField {
@@ -79,10 +79,10 @@ Item {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         width: labelAndTextField.fieldWidth
-        height: WebOSPx.px(40)
+        height: Units.enyoPx(40)
 
         horizontalAlignment: Text.AlignRight
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
         acceptable: labelAndTextField.acceptable
 
         onTextEdited: {

@@ -17,6 +17,7 @@
 import QtQuick 2.9
 import QtQuick.Controls.LuneOS 2.0
 import LuneOS.Forms 1.0
+import LunaNext.Common 0.1
 
 /*
  * The rule between two rows, a dark line over a light one: the border-bottom
@@ -28,19 +29,19 @@ Item {
 
     readonly property bool isRule: true   // for the style's GroupBox
 
-    readonly property real _reach: WebOSPx.groupInset(rule)
+    readonly property real _reach: GroupRows.inset(rule)
 
-    height: 2 * WebOSPx.line(1)
+    height: 2 * Units.enyoPx(1)
     Rectangle {
         x: -rule._reach
-        height: WebOSPx.line(1)
+        height: Units.enyoPx(1)
         width: rule.width + 2 * rule._reach
         color: Colors.ruleDark
     }
     Rectangle {
         x: -rule._reach
-        y: WebOSPx.line(1)
-        height: WebOSPx.line(1)
+        y: Units.enyoPx(1)
+        height: Units.enyoPx(1)
         width: rule.width + 2 * rule._reach
         color: Colors.ruleLight
     }

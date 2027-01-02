@@ -40,7 +40,7 @@ Flickable {
     property alias spacing: contentColumn.spacing
     // Widen or narrow the column for a page that needs it (a list of printers
     // can take more width than a column of switches).
-    property real maximumContentWidth: WebOSPx.px(500)
+    property real maximumContentWidth: Units.enyoPx(500)
 
     readonly property real columnWidth: contentColumn.width
 
@@ -57,10 +57,10 @@ Flickable {
 
         width: Math.min(pageContent.width, pageContent.maximumContentWidth)
         x: (pageContent.width - width) / 2
-        y: WebOSPx.px(20)
+        y: Units.enyoPx(20)
         // Enyo's 8px from one group to the next, which the clear edge of the
         // groups' picture makes look like 12
-        spacing: WebOSPx.px(8)
+        spacing: Units.enyoPx(8)
 
         // ExplanationText lines itself up with the groups here
         readonly property bool isPageColumn: true

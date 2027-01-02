@@ -46,11 +46,11 @@ T.RadioButton {
 
     implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
     implicitHeight: Math.max(contentItem.implicitHeight, indicator && indicator.visible ? indicator.height : 0,
-                             _useCollapsedLayout ? WebOSPx.px(37) - topPadding - bottomPadding : 0) + topPadding + bottomPadding
+                             _useCollapsedLayout ? Units.enyoPx(37) - topPadding - bottomPadding : 0) + topPadding + bottomPadding
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: WebOSPx.px(6)
-    spacing: WebOSPx.px(8)
+    padding: Units.enyoPx(6)
+    spacing: Units.enyoPx(8)
     opacity: enabled ? 1 : 0.4
 
     readonly property bool _useCollapsedLayout: LuneOSRadioButton.useCollapsedLayout
@@ -59,7 +59,7 @@ T.RadioButton {
     readonly property bool _isSingle: _isFirst && _isLast
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(16)
+    font.pixelSize: FontUtils.sizeToPixels("16px")
     font.weight: Font.Normal
 
     //! [indicator]
@@ -94,7 +94,7 @@ T.RadioButton {
 
     //! [background]
     background: ArtBorderImage {
-        implicitHeight: WebOSPx.px(37)
+        implicitHeight: Units.enyoPx(37)
         property string _positionButton: _isSingle ? "single" :
                                             _isFirst ? "first" :
                                                _isLast ? "last" : "middle"

@@ -37,24 +37,24 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.ToolTip {
     id: control
 
     x: parent ? (parent.width - implicitWidth) / 2 : 0
-    y: -implicitHeight - WebOSPx.px(3)
+    y: -implicitHeight - Units.enyoPx(3)
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
                             contentItem.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(background ? background.implicitHeight : 0,
                              contentItem.implicitHeight + topPadding + bottomPadding)
 
-    margins: WebOSPx.px(6)
-    padding: WebOSPx.px(6)
+    margins: Units.enyoPx(6)
+    padding: Units.enyoPx(6)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(14)
+    font.pixelSize: FontUtils.sizeToPixels("14px")
 
     closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutsideParent | T.Popup.CloseOnReleaseOutsideParent
 

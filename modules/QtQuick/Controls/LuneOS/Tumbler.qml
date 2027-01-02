@@ -37,12 +37,12 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.Tumbler {
     id: control
-    implicitWidth: WebOSPx.px(60)
-    implicitHeight: WebOSPx.px(200)
+    implicitWidth: Units.enyoPx(60)
+    implicitHeight: Units.enyoPx(200)
 
     //! [delegate]
     delegate: Text {

@@ -68,7 +68,7 @@ Item {
     // leaves an item with no width out of its layout
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
-    implicitHeight: WebOSPx.px(54)
+    implicitHeight: Units.enyoPx(54)
 
     Label {
         id: labelName
@@ -77,7 +77,7 @@ Item {
         anchors.rightMargin: Units.gu(1)
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
-        font.pixelSize: WebOSPx.px(18)
+        font.pixelSize: FontUtils.sizeToPixels("18px")
     }
 
     ComboBox {

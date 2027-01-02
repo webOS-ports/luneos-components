@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates 2.12 as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.ItemDelegate {
     id: control
@@ -50,16 +51,16 @@ T.ItemDelegate {
     // Onyx's Item.css. In a group the group has already padded the sides, and
     // the highlight reaches back out to its edges.
     readonly property bool isFormRow: true
-    readonly property real _groupInset: WebOSPx.groupInset(control)
-    padding: WebOSPx.px(10)
+    readonly property real _groupInset: GroupRows.inset(control)
+    padding: Units.enyoPx(10)
     leftPadding: _groupInset > 0 ? 0 : padding
     rightPadding: leftPadding
     leftInset: -_groupInset
     rightInset: -_groupInset
-    spacing: WebOSPx.px(10)
+    spacing: Units.enyoPx(10)
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     //! [contentItem]
@@ -80,7 +81,7 @@ T.ItemDelegate {
     //! [background]
     indicator: Image {
         source: "images/checkmark.png"
-        height: WebOSPx.px(25)
+        height: Units.enyoPx(25)
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         fillMode: Image.PreserveAspectFit

@@ -39,6 +39,7 @@ import QtQuick.Templates 2.4 as T
 import QtQml.Models 2.2
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.TabButton {
     id: control
@@ -47,7 +48,7 @@ T.TabButton {
     implicitHeight: Math.max(textContent.contentHeight,imageContent.implicitHeight) + topPadding + bottomPadding
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
-    padding: WebOSPx.px(6)
+    padding: Units.enyoPx(6)
 
     readonly property url _image: LuneOSButton.image
 

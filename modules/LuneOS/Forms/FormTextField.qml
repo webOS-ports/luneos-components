@@ -59,7 +59,7 @@ TextField {
         color: field.enabled ? Colors.fieldBackground : Colors.fieldDisabledBackground
         radius: Units.gu(0.6)
         border.color: field.acceptable ? Colors.fieldBorder : Colors.error
-        border.width: WebOSPx.line(1)
+        border.width: Units.enyoPx(1)
     }
 
     PasswordRevealToggle {

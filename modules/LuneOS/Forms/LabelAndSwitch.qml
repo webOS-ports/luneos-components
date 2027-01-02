@@ -46,8 +46,8 @@ Switch {
     LayoutMirroring.enabled: true
 
     // Enyo's: the 30px switch with an Item's 10px above and below
-    implicitHeight: Math.max(WebOSPx.px(50), (indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
+    implicitHeight: Math.max(Units.enyoPx(50), (indicator ? indicator.implicitHeight : 0) + topPadding + bottomPadding)
 
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 }

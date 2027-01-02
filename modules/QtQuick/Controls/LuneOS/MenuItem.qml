@@ -37,8 +37,8 @@
 import QtQuick 2.12
 import QtQuick.Templates 2.4 as T
 
-import QtQuick.Controls.LuneOS 2.0
 import QtQml.Models 2.2
+import LunaNext.Common 0.1
 
 T.MenuItem {
     id: control
@@ -68,7 +68,7 @@ T.MenuItem {
     readonly property bool _last: _index === _totalCount - 1
 
     font.family: "Prelude"
-    font.pixelSize: _appMenuStyle ? Math.round(16 * _px) : WebOSPx.px(16)
+    font.pixelSize: _appMenuStyle ? Math.round(16 * _px) : FontUtils.sizeToPixels("16px")
 
     topPadding: _appMenuStyle ? Math.round((_first ? 10 : 11) * _px) : undefined
     bottomPadding: _appMenuStyle ? Math.round((_last ? 10 : 12) * _px) : undefined
@@ -114,20 +114,20 @@ T.MenuItem {
 
     //! [background]
     background: Item {
-        implicitWidth: _appMenuStyle ? 0 : WebOSPx.px(180)
-        implicitHeight: _appMenuStyle ? 0 : WebOSPx.px(42)
+        implicitWidth: _appMenuStyle ? 0 : Units.enyoPx(180)
+        implicitHeight: _appMenuStyle ? 0 : Units.enyoPx(42)
 
         // Show a separator between items
         Rectangle {
-            y: parent.height - WebOSPx.line(1)
-            height: WebOSPx.line(1)
+            y: parent.height - Units.enyoPx(1)
+            height: Units.enyoPx(1)
             width: parent.width
             color: '#ADADAD'
             visible: !_appMenuStyle && _index < _totalCount - 1
         }
         Rectangle {
             y: parent.height
-            height: WebOSPx.line(1)
+            height: Units.enyoPx(1)
             width: parent.width
             color: '#ECECEC'
             visible: !_appMenuStyle && _index < _totalCount - 1

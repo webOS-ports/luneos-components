@@ -38,6 +38,7 @@ import QtQuick 2.12
 import QtQuick.Templates as T
 
 import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 T.ToolBar {
     id: control
@@ -53,7 +54,7 @@ T.ToolBar {
     palette.window: "#343434"
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(16)
+    font.pixelSize: FontUtils.sizeToPixels("16px")
     font.weight: Font.Normal
 
     //! [contentItem]
@@ -62,7 +63,7 @@ T.ToolBar {
 
     //! [background]
     background: Rectangle {
-        implicitHeight: WebOSPx.px(54)
+        implicitHeight: Units.enyoPx(54)
         color: control.palette.window
 
         ArtBorderImage {

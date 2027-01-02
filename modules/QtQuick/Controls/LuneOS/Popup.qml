@@ -39,6 +39,7 @@ import QtQuick.Templates 2.4 as T
 
 import QtQuick.Controls.LuneOS 2.0
 import LuneOS.Components 1.0 as LC
+import LunaNext.Common 0.1
 
 T.Popup {
     id: control
@@ -99,12 +100,12 @@ T.Popup {
 
     // Enyo's ModalDialog: content 20px inside the picture, of which the outer
     // 10px are shadow
-    padding: WebOSPx.px(20)
+    padding: Units.enyoPx(20)
 
     contentItem: Item { }
 
     font.family: "Prelude"
-    font.pixelSize: WebOSPx.px(18)
+    font.pixelSize: FontUtils.sizeToPixels("18px")
     font.weight: Font.Normal
 
     background: ArtBorderImage {

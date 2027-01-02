@@ -36,7 +36,7 @@
 
 import QtQuick 2.12
 
-import QtQuick.Controls.LuneOS 2.0
+import LunaNext.Common 0.1
 
 Image {
     id: indicator
@@ -45,6 +45,6 @@ Image {
 
     source: control.checkState === Qt.Checked ? "images/checkbox-checked.png" : "images/checkbox-unchecked.png"
     // checkbox.png's 32px frame (Onyx's CheckBox.css)
-    height: WebOSPx.px(32)
-    width: WebOSPx.px(32)
+    height: Units.enyoPx(32)
+    width: Units.enyoPx(32)
 }

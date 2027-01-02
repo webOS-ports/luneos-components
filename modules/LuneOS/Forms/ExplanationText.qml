@@ -37,10 +37,10 @@ T.Label {
     // screenlock.css's accounts-body-text: 16px, in line with the rows' text and
     // tucked up under the group it explains
     readonly property bool _onPage: !!parent && parent.isPageColumn === true
-    leftPadding: _onPage ? WebOSPx.px(12) : 0
+    leftPadding: _onPage ? Units.enyoPx(12) : 0
     rightPadding: leftPadding
-    topPadding: _onPage ? -WebOSPx.px(6) : 0
-    font.pixelSize: WebOSPx.px(16)
+    topPadding: _onPage ? -Units.enyoPx(6) : 0
+    font.pixelSize: FontUtils.sizeToPixels("16px")
 
     /*
      * An empty explanation should not leave a gap in the column - which
