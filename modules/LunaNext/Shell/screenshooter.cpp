@@ -21,6 +21,8 @@
 #include <QFileInfo>
 #include <QDateTime>
 #include <QDebug>
+#include <QLineF>
+#include <QTransform>
 
 #include <algorithm>
 #include <cerrno>
@@ -140,13 +142,24 @@ QString ScreenShooter::save(const QImage &image, const QString &dir,
     return dir + QLatin1Char('/') + written;
 }
 
+QImage ScreenShooter::upright(const QImage &image, const QTransform &itemToWindow)
+{
+    /* Where the item's x axis points in the window. QLineF counts the other way round. */
+    const QLineF axis = itemToWindow.map(QLineF(0, 0, 1, 0));
+    const int quarters = qRound((360.0 - axis.angle()) / 90.0) % 4;
+    if (quarters == 0)
+        return image;
+    return image.transformed(QTransform().rotate(-90.0 * quarters));
+}
+
 QString ScreenShooter::capture(const QString &path) const
 {
     QQuickWindow *parentWindow = window();
     if (!parentWindow)
         return QString();
 
-    const QImage image = parentWindow->grabWindow();
+    const QImage image = upright(parentWindow->grabWindow(),
+                                 itemTransform(parentWindow->contentItem(), nullptr));
     const QString outputPath = save(image, QString::fromLatin1(kDirectory), path,
                                     QDateTime::currentDateTime());
     if (!outputPath.isEmpty())
