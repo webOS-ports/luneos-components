@@ -22,7 +22,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QImage>
+#include <QQuickItem>
 #include <QTemporaryDir>
+#include <QTransform>
 
 #include "screenshooter.h"
 
@@ -182,4 +184,56 @@ TEST_F(ScreenShooterSave, UnknownFormatLeavesNothingBehind)
     EXPECT_FALSE(QFileInfo::exists(dir + QStringLiteral("/shot.notaformat")));
     EXPECT_TRUE(ScreenShooter::save(redSquare(), dir, QStringLiteral("noext"), fixedTime()).isEmpty());
     EXPECT_FALSE(QFileInfo::exists(dir + QStringLiteral("/noext")));
+}
+
+namespace
+{
+
+/* 4 x 2, with a red pixel in its top left corner. */
+QImage marked()
+{
+    QImage image(4, 2, QImage::Format_RGB32);
+    image.fill(Qt::white);
+    image.setPixelColor(0, 0, Qt::red);
+    return image;
+}
+
+/* What the window shows with the contents turned by angle, as QML's Rotation does. */
+QImage shown(int angle)
+{
+    return marked().transformed(QTransform().rotate(angle));
+}
+
+} // namespace
+
+TEST(ScreenShooterUpright, TurnsThePictureTheWayTheItemStands)
+{
+    for (int angle : { -270, -180, -90, 0, 90, 180, 270, 360 }) {
+        SCOPED_TRACE(angle);
+        EXPECT_EQ(ScreenShooter::upright(shown(angle), QTransform().rotate(angle)), marked());
+    }
+}
+
+TEST(ScreenShooterUpright, PositionAndScaleDoNotMatter)
+{
+    const QTransform t = QTransform().translate(768, -256).rotate(-90).scale(0.5, 0.5);
+    EXPECT_EQ(ScreenShooter::upright(shown(-90), t), marked());
+}
+
+TEST(ScreenShooterUpright, TakesTheNearestQuarterTurn)
+{
+    EXPECT_EQ(ScreenShooter::upright(marked(), QTransform().rotate(3)), marked());
+    EXPECT_EQ(ScreenShooter::upright(marked(), QTransform().rotate(-3)), marked());
+    EXPECT_EQ(ScreenShooter::upright(shown(90), QTransform().rotate(87)), marked());
+}
+
+/* The transform capture() takes, for an item in contents turned as the shell turns them. */
+TEST(ScreenShooterUpright, FollowsTheItemsAbove)
+{
+    QQuickItem window, contents(&window), shooter(&contents);
+    window.setSize(QSizeF(1536, 2048));
+    contents.setSize(QSizeF(2048, 1536));
+    contents.setPosition(QPointF(-256, 256));
+    contents.setRotation(-90);
+    EXPECT_EQ(ScreenShooter::upright(shown(-90), shooter.itemTransform(&window, nullptr)), marked());
 }

@@ -10,7 +10,8 @@ gtest, for the module's C++:
   an empty name gets a timestamp and `-1`, `-2`, ... when that exists; an
   existing file is never overwritten, a symlink in place of the file or of the
   folder is never followed, a missing folder is created, and a name whose
-  format cannot be written leaves nothing behind.
+  format cannot be written leaves nothing behind. The picture is turned the
+  way the item stands in its window, in quarter turns.
 - `test_inversemousearea.cpp`: the touch events `InverseMouseArea` maps to
   mouse events. A touch that ends without the one that began on it (it began
   before the filter was set, or another finger lifts), or one on something

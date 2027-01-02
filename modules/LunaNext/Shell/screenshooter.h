@@ -22,6 +22,7 @@
 
 class QDateTime;
 class QImage;
+class QTransform;
 
 namespace luna
 {
@@ -55,9 +56,16 @@ public:
     static QString save(const QImage &image, const QString &dir,
                         const QString &name, const QDateTime &now);
 
+    /*
+     * image, a grab of the window, turned in quarter turns to stand the way
+     * an item does whose coordinates itemToWindow maps to the window's.
+     */
+    static QImage upright(const QImage &image, const QTransform &itemToWindow);
+
 public slots:
     /*
-     * Saves the window under kDirectory. path must be a plain file name
+     * Saves the window under kDirectory, turned the way this item stands in
+     * it: the shell turns its contents, and not the window. path must be a plain file name
      * (see isPlainFileName()) or empty for a timestamped name; anything
      * else, such as an absolute path or one with "..", is refused.
      */
