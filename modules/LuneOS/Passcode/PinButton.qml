@@ -42,7 +42,7 @@ Item {
         anchors.centerIn: parent
         color: "#FFF";
         font.bold: true;
-        font.pixelSize: FontUtils.sizeToPixels("x-large") //30
+        font.pixelSize: Units.gu(30/10)
         font.family: "Prelude"
         font.capitalization: Font.AllUppercase
     }
@@ -51,7 +51,10 @@ Item {
         id: buttonImg
         source: imgSource
         visible: imgSource != "";
-        anchors.fill: parent
+        // webOS's image was 50 px, whatever the size of the key
+        anchors.centerIn: parent
+        width: Units.gu(50/10)
+        height: Units.gu(50/10)
         smooth: true
         fillMode: Image.PreserveAspectFit
     }
