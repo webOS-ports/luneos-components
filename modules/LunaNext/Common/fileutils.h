@@ -32,6 +32,14 @@ public:
     explicit FileUtils(QObject *parent = 0) : QObject(parent) {}
 
     Q_INVOKABLE bool exists(const QString &resource);
+
+    /* The text of a small file (UTF-8), for the settings a page has to have
+     * before it is drawn: an appinfo.json, a device's key file. "" when there
+     * is no such file, when it cannot be read, is no regular file, or is
+     * larger than maxReadSize. The path may be a file:// URL, as for exists. */
+    Q_INVOKABLE QString read(const QString &resource);
+
+    static constexpr qint64 maxReadSize = qint64(1024) * 1024;
 };
 
 } // namespace luna

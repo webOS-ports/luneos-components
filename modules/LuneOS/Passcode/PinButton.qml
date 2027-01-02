@@ -29,9 +29,13 @@ Item {
         id: pressedBkg
         source: "images/pin-key-highlight.png"
         visible: isPressed;
-        width: parent.width;
-        height: parent.height;
-        border { left: Units.gu(10/10); top: Units.gu(10/10); right: Units.gu(10/10); bottom: Units.gu(10/10) }
+        // The image has 40 pixels to the grid unit. Scaled as a whole, as
+        // BorderImage draws its border one pixel of it to one of the screen.
+        width: parent.width / scale
+        height: parent.height / scale
+        scale: Units.gu(10) / 400
+        transformOrigin: Item.TopLeft
+        border { left: 40; top: 40; right: 40; bottom: 40 }
         smooth: true
     }
 
@@ -42,7 +46,7 @@ Item {
         anchors.centerIn: parent
         color: "#FFF";
         font.bold: true;
-        font.pixelSize: FontUtils.sizeToPixels("x-large") //30
+        font.pixelSize: FontUtils.sizeToPixels("24pt") // webOS: 30
         font.family: "Prelude"
         font.capitalization: Font.AllUppercase
     }
@@ -51,7 +55,10 @@ Item {
         id: buttonImg
         source: imgSource
         visible: imgSource != "";
-        anchors.fill: parent
+        // webOS's image was 50 px, whatever the size of the key
+        anchors.centerIn: parent
+        width: Units.gu(50/10)
+        height: Units.gu(50/10)
         smooth: true
         fillMode: Image.PreserveAspectFit
     }
